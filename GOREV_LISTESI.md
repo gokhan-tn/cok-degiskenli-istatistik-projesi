@@ -30,7 +30,7 @@ Görev 2 bitince 3–8 aynı anda yürüyebilir.
 ### 2. Veri hazırlama
 - [x] `veri/ham_veri.csv` dosyasını oku (`read.csv(..., fileEncoding = "UTF-8")`), 81 il ve eksik değer kontrolü yap
 - [x] `buyuksehir` değişkenini ekle; 30 büyükşehir, 51 diğer il çıktığını doğrula
-- [x] Altı göstergeyi hesapla, log dönüşümünü uygula (`yabanci_pay` için `log1p`)
+- [x] 10 göstergeyi hesapla; log dönüşümünü çarpıklığı azalttığı yedi göstergeye uygula
 - [x] Özgün ve dönüştürülmüş değerleri `veri/analiz.csv` olarak kaydet
 
 ### 3. Betimsel analiz
@@ -65,6 +65,7 @@ Görev 2 bitince 3–8 aynı anda yürüyebilir.
 - [ ] H₀, H₁ ve anlamlılık düzeyini (0,05) yaz
 - [ ] Normallik ve Box M sonuçları
 - [ ] Eşit kovaryans varsaymayan T² ile permütasyon testi (`set.seed`, en az 9.999 tekrar)
+- [ ] Testi 10 göstergeyle ve ödevdeki H₀'a uyan 7 göstergeyle (finansal erişim + konut) ayrı ayrı yap
 - [ ] MANOVA (Pillai izi) sonucunu yanında ver
 - [ ] Holm düzeltmeli tek değişkenli testler ve etki büyüklükleri
 
@@ -78,8 +79,8 @@ Görev 2 bitince 3–8 aynı anda yürüyebilir.
 
 ### 9. Duyarlılık kontrolleri
 - [ ] Antalya, Muğla, Yalova ve İstanbul olmadan sonuçlar değişiyor mu?
-- [ ] Mevduatsız beş göstergeyle ve döviz bürosu eklenmiş yedi göstergeyle sonuçlar
-- [ ] Log dönüşümü yapılmadan sonuçlar; ayrıca yalnız şube oranı log'suz bırakılınca sonuçlar
+- [ ] Ekonomik yapı göstergeleri olmadan (7 gösterge) sonuçlar
+- [ ] Log dönüşümü yapılmadan sonuçlar
 
 ### 10. Rapor
 - [ ] Giriş, veri, yöntem, bulgular, tartışma, sınırlılıklar, kaynakça

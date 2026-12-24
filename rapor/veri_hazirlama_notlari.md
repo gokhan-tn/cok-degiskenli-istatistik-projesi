@@ -4,7 +4,7 @@ Raporun "Veri ve veri hazırlama" bölümü ve sunum için. Buradaki tablolar [R
 
 ## Kısa özet (hocaya anlatırken)
 
-> 81 ilin verisini aldık ve eksik ya da tekrarlı kayıt olmadığını kontrol ettik. İller çok farklı büyüklükte olduğu için şube, ATM, mevduat ve satışı nüfusa, yabancıya satışı da toplam satışa oranladık. Mevduat, fiyat, satış ve yabancı payında birkaç il çok uçta kaldığı için log dönüşümü uyguladık. Sınıf değişkeni olarak büyükşehir statüsünü analizden önce belirledik ve bu statüyle doğrudan ilişkili olan nüfusu modele almadık.
+> 81 ilin verisini aldık ve eksik ya da tekrarlı kayıt olmadığını kontrol ettik. Nüfus dışındaki 10 göstergenin tamamını kullandık. İller çok farklı büyüklükte olduğu için şube, ATM, mevduat, döviz bürosu, satış ve taşıtı nüfusa, yabancıya satışı da toplam satışa oranladık. Birkaç ilin çok uçta kaldığı yedi göstergeye, çarpıklığı azalttığı için log dönüşümü uyguladık. Sınıf değişkeni olarak büyükşehir statüsünü analizden önce belirledik ve bu statüyle doğrudan ilişkili olan nüfusu modele almadık.
 
 ## Adım 1: Veriyi okuma ve kontrol
 
@@ -25,9 +25,11 @@ Raporun "Veri ve veri hazırlama" bölümü ve sunum için. Buradaki tablolar [R
 | Diğer | 51 | 82.836 | 751.808 |
 | Büyükşehir | 30 | 736.877 | 15.754.053 |
 
-İki grup neredeyse hiç örtüşmüyor. Nüfusu modele koysaydık sınıfı, onu tanımlayan değişkenle tahmin etmiş olurduk.
+İki grup neredeyse hiç örtüşmüyor. Nüfusu modele koysaydık sınıfı, onu tanımlayan değişkenle tahmin etmiş olurduk. Nüfusu yalnız oranları hesaplarken kullandık.
 
-## Adım 3: Oranlar
+## Adım 3: 10 gösterge ve oranlar
+
+**Hangi göstergeler?** Finansal erişim (şube, ATM, mevduat, döviz bürosu) ve konut piyasası (fiyat, satış, yabancı payı) araştırma sorusunun kendisi. GSYH, istihdam ve taşıt ise illerin ekonomik yapısını gösteriyor; grupların neden oluştuğunu açıklamaya yardımcı oluyor.
 
 **Ne yaptık?**
 
@@ -36,9 +38,13 @@ Raporun "Veri ve veri hazırlama" bölümü ve sunum için. Buradaki tablolar [R
 | `sube_100b` | şube ÷ nüfus × 100.000 | Kişi başına hizmete erişimi ölçer |
 | `atm_100b` | ATM ÷ nüfus × 100.000 | Aynı |
 | `mevduat_kb` | mevduat (milyon TL) × 1.000.000 ÷ nüfus | Kişi başı TL verir |
+| `doviz_100b` | döviz bürosu ÷ nüfus × 100.000 | Kişi başına hizmete erişimi ölçer |
 | `fiyat` | olduğu gibi | Zaten m² başına |
 | `satis_1000` | satış ÷ nüfus × 1.000 | Piyasanın hareketliliğini il büyüklüğünden ayırır |
 | `yabanci_pay` | yabancıya satış ÷ toplam satış × 100 | Soru "satışların ne kadarı yabancıya?" |
+| `gsyh_kb` | olduğu gibi | Zaten kişi başı |
+| `istihdam` | olduğu gibi | Zaten yüzde |
+| `tasit_1000` | taşıt ÷ nüfus × 1.000 | Araç sahipliğini il büyüklüğünden ayırır |
 
 **Neden?** Ham sayılar il büyüklüğünü ölçer. Örnek:
 
@@ -54,7 +60,7 @@ Yabancı satışında da benzer durum var: sayıca İstanbul önde (9.720), payd
 
 ## Adım 4: Log dönüşümü
 
-**Ne yaptık?** Beş göstergeye `log`, yabancı payına `log1p` uyguladık.
+**Ne yaptık?** Şu kuralı uyguladık: log, çarpıklığı sıfıra yaklaştırıyorsa kullan, yoksa göstergeyi özgün bırak. Sonuçta yedi gösterge log'lu, üçü özgün kaldı.
 
 **Neden?** Kullanacağımız yöntemler ortalama, korelasyon ve uzaklığa dayanıyor; bunlar uç değerlerden kolay etkilenir. Kişi başı mevduat örneği:
 
@@ -66,39 +72,45 @@ Yabancı satışında da benzer durum var: sayıca İstanbul önde (9.720), payd
 
 TL olarak İstanbul ortancadan Siirt'e göre 6,6 kat uzak; log'da uzaklıklar 1,81 ve 1,49, yani birbirine yakın. İllerin sıralaması değişmez.
 
-**Neden `log1p`?** 13 ilde yabancı payı sıfır ve log(0) tanımsız. `log1p(x) = log(1 + x)` sıfırı sıfır olarak bırakır.
+**Neden bazı göstergelerde `log1p`?** Yabancı payı 13, döviz bürosu 14 ilde sıfır ve log(0) tanımsız. `log1p(x) = log(1 + x)` sıfırı sıfır olarak bırakır.
 
-**İşe yaradı mı?** Çarpıklık 0'a yaklaştıkça dağılım simetrikleşir:
+**Karar tablosu.** Çarpıklık 0'a yaklaştıkça dağılım simetrikleşir:
 
-| Gösterge | Önce | Sonra |
-|---|---|---|
-| Şube | 0,11 | −0,63 |
-| ATM | 0,87 | −0,37 |
-| Mevduat | 3,41 | −0,20 |
-| Fiyat | 2,38 | 0,98 |
-| Satış | 1,78 | −0,31 |
-| Yabancı payı | 4,87 | 2,92 |
+| Gösterge | Özgün | Log'lu | Karar |
+|---|---|---|---|
+| Şube | 0,11 | −0,63 | özgün |
+| ATM | 0,87 | −0,37 | log |
+| Mevduat | 3,41 | −0,20 | log |
+| Döviz bürosu | 2,11 | 1,08 | log |
+| Fiyat | 2,38 | 0,98 | log |
+| Satış | 1,78 | −0,31 | log |
+| Yabancı payı | 4,87 | 2,92 | log |
+| GSYH | 1,29 | 0,22 | log |
+| İstihdam | −0,63 | −0,95 | özgün |
+| Taşıt | −0,23 | −1,34 | özgün |
 
-- Mevduat, fiyat ve satışta belirgin iyileşme var.
-- Yabancı payı azalsa da hâlâ çarpık. Bu yüzden H₀ testinde normallik varsaymayan permütasyon testi kullanılacak.
-- **Şubede log iyileştirme sağlamıyor**, çarpıklığı biraz artırıyor. Bütün göstergeler aynı ölçekte (oransal fark) yorumlansın diye yine de log aldık.
-
-**Şube log'suz kalsaydı?** Ayrı bir ön denemede baktık (bu koddan değil; 9. görevde kodla yeniden üretilecek): H₀ sonucu, ilk iki bileşenin açıkladığı varyans (yaklaşık %80–81) ve ikili kümeleme değişmiyor. Üçlü kümelemede 11 il farklı kümeye geçiyor, ayırma analizinde doğru sınıflanan büyükşehir sayısı 17'den 20'ye çıkıyor.
+- Şube, istihdam ve taşıt zaten dengeli; log onları bozuyor.
+- Yabancı payı ve döviz bürosu log'dan sonra da çarpık. Bu yüzden H₀ testinde normallik varsaymayan permütasyon testi kullanılacak.
 
 ## Adım 5: Kaydetme
 
-`veri/analiz.csv` hem özgün hem log'lu değerleri içerir. **Hesaplarda log'lu**, **tablo ve yorumlarda özgün** değerler (TL, %, adet) kullanılacak.
+`veri/analiz.csv` 10 göstergenin özgün hallerini ve yedi log'lu sütunu içerir. **Hesaplarda** şu 10 sütun kullanılacak:
+
+`sube_100b`, `log_atm`, `log_mevduat`, `log_doviz`, `log_fiyat`, `log_satis`, `log_yabanci`, `log_gsyh`, `istihdam`, `tasit_1000`
+
+**Tablo ve yorumlarda** özgün değerler (TL, %, adet) verilecek.
 
 Standartlaştırma bu dosyada yapılmadı; gereken analizde (TBA, kümeleme) kendi kodunda `scale()` ile yapılacak.
 
 ## Raporda belirtilecek sınırlılıklar
 
-- Şube, ATM ve mevduat 2024, nüfus 2025 yılına ait.
+- Şube, ATM, mevduat ve GSYH 2024; döviz bürosu 2026; nüfus ve diğer göstergeler 2025 yılına ait.
 - Satış verisi konut ve işyerini birlikte içeriyor.
-- Konut fiyatı Mayıs 2025 ortalaması; diğer göstergeler yıllık.
+- Konut fiyatı Mayıs 2025 ortalaması, yıllık değer değil.
 
 ## Gelebilecek sorular
 
 - **Uç illeri neden silmediniz?** Veri hatası değiller; Antalya, Muğla, Yalova ve İstanbul gerçek ve önemli iller. Silmek yerine etkilerini log ile azalttık, 9. görevde onlarsız sonuçlara da bakacağız.
-- **GSYH, istihdam, taşıt ve döviz bürosu neden yok?** Araştırma sorusu banka hizmetlerine erişim ve konut piyasasıyla ilgili. İlk üçü bu kapsama girmiyor; döviz bürosu 14 ilde sıfır ve 2026 verisi.
-- **Mevduatı neden eklediniz?** Finansal erişimi şube ve ATM'den farklı bir yönden ölçüyor. Ön denemede KMO'yu 0,72'den 0,82'ye çıkardı.
+- **Başlık finansal erişim ve konut; GSYH, istihdam ve taşıt neden var?** İllerin ekonomik yapısını temsil ediyorlar ve grupları yorumlamaya yardım ediyorlar. H₀'ı ayrıca yalnız finansal erişim ve konut göstergeleriyle (7 gösterge) de test ediyoruz.
+- **Neden bütün göstergelere log almadınız?** Log'u alışkanlıkla değil, çarpıklığı azalttığı yerde kullandık. Karar tablosu bunu gösteriyor.
+- **10 değişken 81 il için fazla değil mi?** Değişken başına yaklaşık 8 il düşüyor. Ön denemede KMO 0,86 çıktı, yani veri faktör analizine uygun (KMO 5. görevde kodla yeniden hesaplanacak).

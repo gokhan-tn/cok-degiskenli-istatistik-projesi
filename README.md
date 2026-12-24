@@ -5,7 +5,7 @@
 - **Araştırma sorusu:** İller banka hizmetlerine erişim ve konut piyasası göstergeleri bakımından nasıl gruplanıyor?
 - **H₀:** Finansal erişim ve konut piyasası göstergelerinin ortalama vektörleri, büyükşehir olan ve olmayan illerde eşittir.
 - **H₁:** İki grubun ortalama vektörleri farklıdır.
-- **Veri:** 81 il, 11 ham gösterge. Analizler R ile yapılacak.
+- **Veri:** 81 il, 10 gösterge: finansal erişim (4), konut piyasası (3), ekonomik yapı (3). Nüfus yalnız oranları hesaplamak için kullanılıyor. Analizler R ile yapılacak.
 
 ## Belgeler
 
