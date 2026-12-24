@@ -1,0 +1,101 @@
+# Görev listesi
+
+"Sorumlu" sütununu grup olarak doldurun. Gerekçeler [YOL_HARITASI.md](YOL_HARITASI.md), değişken tanımları [VERI_SOZLUGU.md](VERI_SOZLUGU.md) içinde.
+
+| No | Görev | Önce bitmesi gereken | Çıktı | Sorumlu | Durum |
+|---|---|---|---|---|---|
+| 1 | Kaynak ve birim kontrolü | – | Güncel `VERI_SOZLUGU.md` | | ☐ |
+| 2 | Veri hazırlama | 1 | `R/01_veri_hazirlama.R`, `veri/analiz.csv` | | ☐ |
+| 3 | Betimsel analiz | 2 | `R/02_betimsel.R` | | ☐ |
+| 4 | Temel bileşenler analizi | 2 | `R/03_tba.R` | | ☐ |
+| 5 | Faktör analizi | 2 | `R/04_faktor.R` | | ☐ |
+| 6 | Kümeleme | 2 | `R/05_kumeleme.R` | | ☐ |
+| 7 | Grup karşılaştırması | 2 | `R/06_grup_karsilastirma.R` | | ☐ |
+| 8 | Ayırma analizi | 2 | `R/07_ayirma_analizi.R` | | ☐ |
+| 9 | Duyarlılık kontrolleri | 4–8 | `R/08_duyarlilik.R` | | ☐ |
+| 10 | Rapor | 3–9 | `rapor/` | | ☐ |
+| 11 | Son kontrol | 10 | Temiz kurulumda çalışan kodlar | | ☐ |
+
+Görev 2 bitince 3–8 aynı anda yürüyebilir.
+
+## Ayrıntılar
+
+### 1. Kaynak ve birim kontrolü
+- [ ] GSYH'nin kişi başı TL, mevduatın milyon TL olduğunu kaynaktan doğrula
+- [ ] Yalova'nın satış sayısını (18.683) TÜİK'ten kontrol et
+- [ ] Satışta "konut + işyeri" mi, yalnız konut mu kullanılacağına karar ver
+- [ ] 2024 göstergeleri için 2024 nüfusu mu, 2025 nüfusu mu kullanılacağına karar ver
+- [ ] Konut fiyatı haberinin asıl veri kaynağını bul
+
+### 2. Veri hazırlama
+- [ ] Veriyi oku, sütunlara kısa ad ver, 81 il ve eksik değer kontrolü yap
+- [ ] `buyuksehir` değişkenini ekle; 30 büyükşehir, 51 diğer il çıktığını doğrula
+- [ ] Altı göstergeyi hesapla, log dönüşümünü uygula (`yabanci_pay` için `log1p`)
+- [ ] Özgün ve dönüştürülmüş değerleri `veri/analiz.csv` olarak kaydet
+
+### 3. Betimsel analiz
+- [ ] Ortalama, medyan, standart sapma, en küçük, en büyük ve çarpıklık tablosu
+- [ ] Dönüşüm öncesi ve sonrası histogramlar
+- [ ] Korelasyon matrisi
+- [ ] Büyükşehir ve diğer iller için kutu grafikleri
+- [ ] Mahalanobis uzaklığıyla uç iller
+
+### 4. Temel bileşenler analizi
+- [ ] Standartlaştırmanın yapıldığını ve nedenini yaz
+- [ ] Özdeğer, açıklanan ve birikimli varyans tablosu
+- [ ] Yamaç grafiği ve paralel analiz
+- [ ] Bileşen sayısını gerekçelendir, öne çıkan yükleri yorumla
+- [ ] İl adlarıyla biplot
+
+### 5. Faktör analizi
+- [ ] KMO (genel ve değişken bazında) ve Bartlett testi
+- [ ] Bir ve iki faktörlü çözümü karşılaştır
+- [ ] Çıkarma yöntemini (temel eksen) ve döndürmeyi (varimax) yaz
+- [ ] Yük ve ortak varyans tablosu; 1'i aşan ortak varyans olmadığını kontrol et
+- [ ] Faktörleri adlandır, iki faktöre yüklenen konut fiyatını yorumla
+
+### 6. Kümeleme
+- [ ] Değişkenleri, Öklid uzaklığını ve Ward yöntemini yaz
+- [ ] Dendrogram, dirsek ve silüet grafikleri; küme sayısının gerekçesi
+- [ ] k-ortalamalar ile karşılaştır, farklı kümeye düşen illeri listele
+- [ ] Küme büyüklükleri, il listeleri ve özgün birimlerle profil tablosu
+- [ ] Silüet değerini ve negatif silüetli illeri yorumla
+
+### 7. Grup karşılaştırması
+- [ ] H₀, H₁ ve anlamlılık düzeyini (0,05) yaz
+- [ ] Normallik ve Box M sonuçları
+- [ ] Eşit kovaryans varsaymayan T² ile permütasyon testi (`set.seed`, en az 9.999 tekrar)
+- [ ] MANOVA (Pillai izi) sonucunu yanında ver
+- [ ] Holm düzeltmeli tek değişkenli testler ve etki büyüklükleri
+
+### 8. Ayırma analizi
+- [ ] Sınıfın nasıl belirlendiğini ve büyüklüklerini (30/51) yaz
+- [ ] Nüfusun ve ham sayıların modelde olmadığını kontrol et
+- [ ] Çapraz doğrulamalı karışıklık matrisi
+- [ ] Her sınıfın doğru sınıflandırılma oranı; %63 taban oranıyla karşılaştırma
+- [ ] Yanlış sınıflanan iller ve ayırıcı katsayıların yorumu
+- [ ] QDA ile karşılaştırma
+
+### 9. Duyarlılık kontrolleri
+- [ ] Antalya, Muğla, Yalova ve İstanbul olmadan sonuçlar değişiyor mu?
+- [ ] Mevduatsız beş göstergeyle ve döviz bürosu eklenmiş yedi göstergeyle sonuçlar
+- [ ] Log dönüşümü yapılmadan sonuçlar
+
+### 10. Rapor
+- [ ] Giriş, veri, yöntem, bulgular, tartışma, sınırlılıklar, kaynakça
+- [ ] Her göstergenin dönemi, birimi ve kaynağı
+- [ ] Ders notundaki "Raporda gösterilecekler" maddelerinin tamamı
+- [ ] Araştırma sorusuna ve H₀'a açık yanıt
+
+### 11. Son kontrol
+- [ ] Kodlar boş bir R oturumunda sırayla hatasız çalışıyor
+- [ ] Rapordaki her sayı kod çıktısıyla aynı
+- [ ] Küme etiketleri doğrulama için kullanılmamış
+
+## Gerekli R paketleri
+
+`MASS` ve `cluster` R ile birlikte gelir. Diğerleri:
+
+```r
+install.packages(c("readxl", "dplyr", "ggplot2", "ggrepel", "psych", "heplots", "factoextra", "corrplot"))
+```
