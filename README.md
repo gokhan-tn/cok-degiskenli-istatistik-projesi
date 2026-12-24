@@ -14,8 +14,14 @@
 | [YOL_HARITASI.md](YOL_HARITASI.md) | Hangi yöntemi, hangi sırayla, neden uyguluyoruz |
 | [GOREV_LISTESI.md](GOREV_LISTESI.md) | Görevler, bağımlılıklar, çıktılar ve bitti ölçütleri |
 | [VERI_SOZLUGU.md](VERI_SOZLUGU.md) | Değişkenlerin dönemi, birimi, kaynağı ve alınan kararlar |
+| [rapor/veri_hazirlama_notlari.md](rapor/veri_hazirlama_notlari.md) | Veri hazırlamada ne yaptık, neden yaptık |
 
-**Durum:** Planlama aşaması. Ham veri [veri/ham_veri.csv](veri/ham_veri.csv) dosyasında. R kodları henüz eklenmedi.
+**Durum:** Veri hazırlama tamamlandı. Analizler `veri/analiz.csv` dosyasını kullanacak.
+
+## Kodları çalıştırma
+
+1. Repoyu indirin ve `proje.Rproj` dosyasını RStudio ile açın.
+2. `R/` klasöründeki dosyaları numara sırasıyla çalıştırın. Şu an hazır olan: [R/01_veri_hazirlama.R](R/01_veri_hazirlama.R) (ek paket gerekmez).
 
 ## Birlikte çalışma
 

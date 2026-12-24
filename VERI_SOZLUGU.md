@@ -29,7 +29,7 @@ Ham veri [veri/ham_veri.csv](veri/ham_veri.csv) dosyasında; sütunlar aşağıd
 | `satis_1000` | satis / nufus × 1.000 | 1000 kişiye satış | Konut piyasası |
 | `yabanci_pay` | yabanci / satis × 100 | % | Konut piyasası |
 
-Sınıf değişkeni `buyuksehir` (1/0) Excel'de yok, eklenecek. 30 büyükşehir:
+Sınıf değişkeni `buyuksehir` (1/0) Excel'de yoktu, `R/01_veri_hazirlama.R` içinde eklendi. Göstergelerin log'lu halleri `veri/analiz.csv` içinde `log_sube`, `log_atm`, `log_mevduat`, `log_fiyat`, `log_satis` ve `log_yabanci` adlarıyla bulunur. 30 büyükşehir:
 
 > Adana, Ankara, Antalya, Aydın, Balıkesir, Bursa, Denizli, Diyarbakır, Erzurum, Eskişehir, Gaziantep, Hatay, İstanbul, İzmir, Kahramanmaraş, Kayseri, Kocaeli, Konya, Malatya, Manisa, Mardin, Mersin, Muğla, Ordu, Sakarya, Samsun, Şanlıurfa, Tekirdağ, Trabzon, Van
 

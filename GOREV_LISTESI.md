@@ -5,7 +5,7 @@
 | No | Görev | Önce bitmesi gereken | Çıktı | Sorumlu | Durum |
 |---|---|---|---|---|---|
 | 1 | Kaynak ve birim kontrolü | – | Güncel `VERI_SOZLUGU.md` | | ☑ |
-| 2 | Veri hazırlama | 1 | `R/01_veri_hazirlama.R`, `veri/analiz.csv` | | ☐ |
+| 2 | Veri hazırlama | 1 | `R/01_veri_hazirlama.R`, `veri/analiz.csv` | | ☑ |
 | 3 | Betimsel analiz | 2 | `R/02_betimsel.R` | | ☐ |
 | 4 | Temel bileşenler analizi | 2 | `R/03_tba.R` | | ☐ |
 | 5 | Faktör analizi | 2 | `R/04_faktor.R` | | ☐ |
@@ -28,10 +28,10 @@ Görev 2 bitince 3–8 aynı anda yürüyebilir.
 - [x] Konut fiyatının kaynağı: Ekonomist dergisi
 
 ### 2. Veri hazırlama
-- [ ] `veri/ham_veri.csv` dosyasını oku (`read.csv(..., fileEncoding = "UTF-8")`), 81 il ve eksik değer kontrolü yap
-- [ ] `buyuksehir` değişkenini ekle; 30 büyükşehir, 51 diğer il çıktığını doğrula
-- [ ] Altı göstergeyi hesapla, log dönüşümünü uygula (`yabanci_pay` için `log1p`)
-- [ ] Özgün ve dönüştürülmüş değerleri `veri/analiz.csv` olarak kaydet
+- [x] `veri/ham_veri.csv` dosyasını oku (`read.csv(..., fileEncoding = "UTF-8")`), 81 il ve eksik değer kontrolü yap
+- [x] `buyuksehir` değişkenini ekle; 30 büyükşehir, 51 diğer il çıktığını doğrula
+- [x] Altı göstergeyi hesapla, log dönüşümünü uygula (`yabanci_pay` için `log1p`)
+- [x] Özgün ve dönüştürülmüş değerleri `veri/analiz.csv` olarak kaydet
 
 ### 3. Betimsel analiz
 - [ ] Ortalama, medyan, standart sapma, en küçük, en büyük ve çarpıklık tablosu
@@ -79,7 +79,7 @@ Görev 2 bitince 3–8 aynı anda yürüyebilir.
 ### 9. Duyarlılık kontrolleri
 - [ ] Antalya, Muğla, Yalova ve İstanbul olmadan sonuçlar değişiyor mu?
 - [ ] Mevduatsız beş göstergeyle ve döviz bürosu eklenmiş yedi göstergeyle sonuçlar
-- [ ] Log dönüşümü yapılmadan sonuçlar
+- [ ] Log dönüşümü yapılmadan sonuçlar; ayrıca yalnız şube oranı log'suz bırakılınca sonuçlar
 
 ### 10. Rapor
 - [ ] Giriş, veri, yöntem, bulgular, tartışma, sınırlılıklar, kaynakça
