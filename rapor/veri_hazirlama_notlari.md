@@ -92,6 +92,20 @@ TL olarak İstanbul ortancadan Siirt'e göre 6,6 kat uzak; log'da uzaklıklar 1,
 - Şube, istihdam ve taşıt zaten dengeli; log onları bozuyor.
 - Yabancı payı ve döviz bürosu log'dan sonra da çarpık. Bu yüzden H₀ testinde normallik varsaymayan permütasyon testi kullanılacak.
 
+**Log almasaydık ne olurdu?** Ayrı bir ön denemede karşılaştırdık (bu koddan değil; 9. görevde kodla yeniden üretilecek):
+
+| | Log'lu | Log'suz |
+|---|---|---|
+| KMO | 0,86 | 0,78 |
+| İlk iki bileşenin açıkladığı varyans | %72 | %69 |
+| Çok değişkenli uç il | 1 (Antalya) | 5 (Antalya, Artvin, İstanbul, Muğla, Yalova) |
+| Üçlü kümeleme (k-ortalamalar) | 15 / 47 / 19 il | 5 / 22 / 54 il |
+| Üçlü kümelemede silüet | 0,29 | 0,32 |
+| Doğru sınıflanan büyükşehir | 20/30 | 18/30 |
+| H₀ | reddediliyor | reddediliyor |
+
+Log'suz halde Ankara, Antalya, İstanbul, Muğla ve Yalova ayrı bir küme oluyor, kalan 76 il iki kümeye kalıyor. Silüet biraz daha yüksek olsa da araştırma sorumuz bütün illerin nasıl gruplandığı olduğu için **ana analizde log'lu değerleri kullanmaya karar verdik**.
+
 ## Adım 5: Kaydetme
 
 `veri/analiz.csv` 10 göstergenin özgün hallerini ve yedi log'lu sütunu içerir. **Hesaplarda** şu 10 sütun kullanılacak:
@@ -112,5 +126,6 @@ Standartlaştırma bu dosyada yapılmadı; gereken analizde (TBA, kümeleme) ken
 
 - **Uç illeri neden silmediniz?** Veri hatası değiller; Antalya, Muğla, Yalova ve İstanbul gerçek ve önemli iller. Silmek yerine etkilerini log ile azalttık, 9. görevde onlarsız sonuçlara da bakacağız.
 - **Başlık finansal erişim ve konut; GSYH, istihdam ve taşıt neden var?** İllerin ekonomik yapısını temsil ediyorlar ve grupları yorumlamaya yardım ediyorlar. H₀'ı ayrıca yalnız finansal erişim ve konut göstergeleriyle (7 gösterge) de test ediyoruz.
+- **Neden log aldınız?** Log'suz da denedik. H₀ sonucu değişmedi, ama kümeler birkaç uç ilin etkisinde kaldı. Bu yüzden ana analizde log'lu değerleri kullandık.
 - **Neden bütün göstergelere log almadınız?** Log'u alışkanlıkla değil, çarpıklığı azalttığı yerde kullandık. Karar tablosu bunu gösteriyor.
 - **10 değişken 81 il için fazla değil mi?** Değişken başına yaklaşık 8 il düşüyor. Ön denemede KMO 0,86 çıktı, yani veri faktör analizine uygun (KMO 5. görevde kodla yeniden hesaplanacak).
