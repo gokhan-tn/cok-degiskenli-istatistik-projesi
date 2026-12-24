@@ -13,7 +13,7 @@
 |---|---|
 | [YOL_HARITASI.md](YOL_HARITASI.md) | Hangi yöntemi, hangi sırayla, neden uyguluyoruz |
 | [GOREV_LISTESI.md](GOREV_LISTESI.md) | Görevler, bağımlılıklar, çıktılar ve bitti ölçütleri |
-| [VERI_SOZLUGU.md](VERI_SOZLUGU.md) | Değişkenlerin dönemi, birimi, kaynağı ve kontrol edilecek noktalar |
+| [VERI_SOZLUGU.md](VERI_SOZLUGU.md) | Değişkenlerin dönemi, birimi, kaynağı ve alınan kararlar |
 
 **Durum:** Planlama aşaması. Ham veri [veri/ham_veri.csv](veri/ham_veri.csv) dosyasında. R kodları henüz eklenmedi.
 

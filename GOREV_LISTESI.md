@@ -4,7 +4,7 @@
 
 | No | Görev | Önce bitmesi gereken | Çıktı | Sorumlu | Durum |
 |---|---|---|---|---|---|
-| 1 | Kaynak ve birim kontrolü | – | Güncel `VERI_SOZLUGU.md` | | ☐ |
+| 1 | Kaynak ve birim kontrolü | – | Güncel `VERI_SOZLUGU.md` | | ☑ |
 | 2 | Veri hazırlama | 1 | `R/01_veri_hazirlama.R`, `veri/analiz.csv` | | ☐ |
 | 3 | Betimsel analiz | 2 | `R/02_betimsel.R` | | ☐ |
 | 4 | Temel bileşenler analizi | 2 | `R/03_tba.R` | | ☐ |
@@ -21,11 +21,11 @@ Görev 2 bitince 3–8 aynı anda yürüyebilir.
 ## Ayrıntılar
 
 ### 1. Kaynak ve birim kontrolü
-- [ ] GSYH'nin kişi başı TL, mevduatın milyon TL olduğunu kaynaktan doğrula
+- [x] GSYH kişi başı TL, mevduat milyon TL: doğrulandı
 - [x] Yalova'nın satış sayısı (18.683) doğrulandı
-- [ ] Satışta "konut + işyeri" mi, yalnız konut mu kullanılacağına karar ver
-- [ ] 2024 göstergeleri için 2024 nüfusu mu, 2025 nüfusu mu kullanılacağına karar ver
-- [ ] Konut fiyatı haberinin asıl veri kaynağını bul
+- [x] Karar: satışta konut ve işyeri birlikte kullanılacak
+- [x] Karar: bütün oranlarda 2025 nüfusu kullanılacak
+- [x] Konut fiyatının asıl kaynağı: Endeksa.com (aktaran Ekonomist)
 
 ### 2. Veri hazırlama
 - [ ] `veri/ham_veri.csv` dosyasını oku (`read.csv(..., fileEncoding = "UTF-8")`), 81 il ve eksik değer kontrolü yap

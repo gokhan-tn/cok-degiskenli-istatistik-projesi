@@ -7,15 +7,15 @@ Ham veri [veri/ham_veri.csv](veri/ham_veri.csv) dosyasında; sütunlar aşağıd
 | Excel başlığı | Kısa ad | Dönem | Birim | Kaynak |
 |---|---|---|---|---|
 | 2025 Nüfus | `nufus` | 2025 | kişi | [TÜİK](https://veriportali.tuik.gov.tr/tr/press/53899) |
-| 2024 Gayri Safi Yurtiçi Hasıla | `gsyh_kb` | 2024 | TL/kişi (aşağıdaki 1. nota bakın) | [TÜİK](https://veriportali.tuik.gov.tr/tr/press/53930) |
-| Ort. satılık konut birim m² fiyatı | `fiyat` | Mayıs 2025 | TL/m² | [Ekonomist](https://www.ekonomist.com.tr/makale/konut-fiyatlari-enflasyonu-62018) |
+| 2024 Gayri Safi Yurtiçi Hasıla | `gsyh_kb` | 2024 | TL/kişi | [TÜİK](https://veriportali.tuik.gov.tr/tr/press/53930) |
+| Ort. satılık konut birim m² fiyatı | `fiyat` | Mayıs 2025 | TL/m² | Endeksa.com, aktaran [Ekonomist](https://www.ekonomist.com.tr/makale/konut-fiyatlari-enflasyonu-62018) |
 | Toplam konut + işyeri satış adedi | `satis` | 2025 | adet | TÜİK veri tabanı |
 | İstihdam oranı | `istihdam` | 2025 | % | [TÜİK](https://veriportali.tuik.gov.tr/tr/press/54059) |
 | Motorlu kara taşıtı sayısı | `tasit` | 2025 | adet | [TÜİK](https://veriportali.tuik.gov.tr/tr/press/54047) |
 | Döviz bürosu sayısı | `doviz` | 2026 | adet | [HMB](https://www.hmb.gov.tr/paydaslar-mski) |
 | Yabancılara satılan konut + işyeri | `yabanci` | 2025 | adet | TÜİK veri tabanı |
 | Banka şube sayısı | `sube` | 2024 | adet | [TBB](https://www.tbb.org.tr/istatistiki-raporlar/2024-yillik-illere-ve-bolgelere-gore-banka-sube-nufus-mevduat-ve-kredilerin) |
-| Mevduat hacmi | `mevduat` | 2024 | milyon TL (1. nota bakın) | TBB, aynı rapor |
+| Mevduat hacmi | `mevduat` | 2024 | milyon TL | TBB, aynı rapor |
 | ATM sayısı | `atm` | 2024 | adet | TBB, aynı rapor |
 
 ## Analizde kullanılacak göstergeler
@@ -33,10 +33,10 @@ Sınıf değişkeni `buyuksehir` (1/0) Excel'de yok, eklenecek. 30 büyükşehir
 
 > Adana, Ankara, Antalya, Aydın, Balıkesir, Bursa, Denizli, Diyarbakır, Erzurum, Eskişehir, Gaziantep, Hatay, İstanbul, İzmir, Kahramanmaraş, Kayseri, Kocaeli, Konya, Malatya, Manisa, Mardin, Mersin, Muğla, Ordu, Sakarya, Samsun, Şanlıurfa, Tekirdağ, Trabzon, Van
 
-## Kaynaktan kontrol edilecekler
+## Alınan kararlar ve raporda belirtilecekler
 
-1. **Birimler.** GSYH başlığında "kişi başı" yazmıyor, ama değerler (İstanbul 802.669) kişi başı TL düzeyinde. Mevduatın birimi de yazmıyor; toplam (yaklaşık 18 milyon) milyon TL olduğunu düşündürüyor. İkisini kaynaktan doğrulayın.
-2. **Konut + işyeri.** Satış ve yabancıya satış sütunları işyerlerini de içeriyor. Raporda "konut satışı" değil "konut ve işyeri satışı" yazın ya da yalnız konut verisini indirin.
+1. **Birimler.** GSYH kişi başı TL, mevduat milyon TL. Kaynaklar grup tarafından doğrulandı.
+2. **Konut + işyeri.** Satış ve yabancıya satış sütunları konut ve işyerini birlikte içeriyor, böyle kullanılacak. Raporda "konut satışı" değil "konut ve işyeri satışı" yazılacak.
 3. **Yalova.** 1000 kişiye 60 satışla açık ara birinci (medyan 20, ikinci Tekirdağ 39). 18.683 değeri grup tarafından doğrulandı; veri hatası değil, gerçek bir uç değer.
-4. **Farklı dönemler.** 2024 şube, ATM ve mevduat değerleri 2025 nüfusuna bölünüyor. Ya 2024 nüfusunu kullanın ya da bunu sınırlılık olarak yazın.
-5. **Fiyat kaynağı.** Fiyat, satılık konut birim fiyatı ve bir dergi haberinden alınmış. Gerçekleşen satış fiyatı olmayabilir; haberin asıl veri kaynağını bulup belirtin.
+4. **Nüfus.** Bütün oranlarda 2025 nüfusu kullanılacak. Şube, ATM ve mevduat 2024 yılına ait; bu bir yıllık fark raporda sınırlılık olarak yazılacak.
+5. **Fiyat kaynağı.** Veriyi Endeksa.com, Ekonomist dergisi için hazırlamış (6–19 Temmuz 2025 sayısı). Değerler birinci ve ikinci el konutların ortalama m² satış fiyatı, dönem Mayıs 2025. TÜİK verisi değildir; raporda kaynak "Endeksa.com, aktaran Ekonomist" olarak yazılacak.
