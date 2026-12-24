@@ -36,7 +36,7 @@ Görev 2 bitince 3–8 aynı anda yürüyebilir.
 ### 3. Betimsel analiz
 - [ ] Ortalama, medyan, standart sapma, en küçük, en büyük ve çarpıklık tablosu
 - [ ] Dönüşüm öncesi ve sonrası histogramlar
-- [ ] Korelasyon matrisi
+- [x] Korelasyon matrisi ve ısı haritaları (`R/02a_isi_haritasi.R`)
 - [ ] Büyükşehir ve diğer iller için kutu grafikleri
 - [ ] Mahalanobis uzaklığıyla uç iller
 
