@@ -37,6 +37,6 @@ Sınıf değişkeni `buyuksehir` (1/0) Excel'de yok, eklenecek. 30 büyükşehir
 
 1. **Birimler.** GSYH başlığında "kişi başı" yazmıyor, ama değerler (İstanbul 802.669) kişi başı TL düzeyinde. Mevduatın birimi de yazmıyor; toplam (yaklaşık 18 milyon) milyon TL olduğunu düşündürüyor. İkisini kaynaktan doğrulayın.
 2. **Konut + işyeri.** Satış ve yabancıya satış sütunları işyerlerini de içeriyor. Raporda "konut satışı" değil "konut ve işyeri satışı" yazın ya da yalnız konut verisini indirin.
-3. **Yalova.** 1000 kişiye 60 satışla açık ara birinci (medyan 20, ikinci Tekirdağ 39). 18.683 değerini kaynaktan kontrol edin.
+3. **Yalova.** 1000 kişiye 60 satışla açık ara birinci (medyan 20, ikinci Tekirdağ 39). 18.683 değeri grup tarafından doğrulandı; veri hatası değil, gerçek bir uç değer.
 4. **Farklı dönemler.** 2024 şube, ATM ve mevduat değerleri 2025 nüfusuna bölünüyor. Ya 2024 nüfusunu kullanın ya da bunu sınırlılık olarak yazın.
 5. **Fiyat kaynağı.** Fiyat, satılık konut birim fiyatı ve bir dergi haberinden alınmış. Gerçekleşen satış fiyatı olmayabilir; haberin asıl veri kaynağını bulup belirtin.

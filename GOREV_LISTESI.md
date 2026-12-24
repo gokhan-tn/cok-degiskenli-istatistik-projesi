@@ -22,7 +22,7 @@ Görev 2 bitince 3–8 aynı anda yürüyebilir.
 
 ### 1. Kaynak ve birim kontrolü
 - [ ] GSYH'nin kişi başı TL, mevduatın milyon TL olduğunu kaynaktan doğrula
-- [ ] Yalova'nın satış sayısını (18.683) TÜİK'ten kontrol et
+- [x] Yalova'nın satış sayısı (18.683) doğrulandı
 - [ ] Satışta "konut + işyeri" mi, yalnız konut mu kullanılacağına karar ver
 - [ ] 2024 göstergeleri için 2024 nüfusu mu, 2025 nüfusu mu kullanılacağına karar ver
 - [ ] Konut fiyatı haberinin asıl veri kaynağını bul
