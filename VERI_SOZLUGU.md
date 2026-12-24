@@ -8,7 +8,7 @@ Ham veri [veri/ham_veri.csv](veri/ham_veri.csv) dosyasında; sütunlar aşağıd
 |---|---|---|---|---|
 | 2025 Nüfus | `nufus` | 2025 | kişi | [TÜİK](https://veriportali.tuik.gov.tr/tr/press/53899) |
 | 2024 Gayri Safi Yurtiçi Hasıla | `gsyh_kb` | 2024 | TL/kişi | [TÜİK](https://veriportali.tuik.gov.tr/tr/press/53930) |
-| Ort. satılık konut birim m² fiyatı | `fiyat` | Mayıs 2025 | TL/m² | Endeksa.com, aktaran [Ekonomist](https://www.ekonomist.com.tr/makale/konut-fiyatlari-enflasyonu-62018) |
+| Ort. satılık konut birim m² fiyatı | `fiyat` | Mayıs 2025 | TL/m² | [Ekonomist](https://www.ekonomist.com.tr/makale/konut-fiyatlari-enflasyonu-62018) |
 | Toplam konut + işyeri satış adedi | `satis` | 2025 | adet | TÜİK veri tabanı |
 | İstihdam oranı | `istihdam` | 2025 | % | [TÜİK](https://veriportali.tuik.gov.tr/tr/press/54059) |
 | Motorlu kara taşıtı sayısı | `tasit` | 2025 | adet | [TÜİK](https://veriportali.tuik.gov.tr/tr/press/54047) |
@@ -39,4 +39,4 @@ Sınıf değişkeni `buyuksehir` (1/0) Excel'de yok, eklenecek. 30 büyükşehir
 2. **Konut + işyeri.** Satış ve yabancıya satış sütunları konut ve işyerini birlikte içeriyor, böyle kullanılacak. Raporda "konut satışı" değil "konut ve işyeri satışı" yazılacak.
 3. **Yalova.** 1000 kişiye 60 satışla açık ara birinci (medyan 20, ikinci Tekirdağ 39). 18.683 değeri grup tarafından doğrulandı; veri hatası değil, gerçek bir uç değer.
 4. **Nüfus.** Bütün oranlarda 2025 nüfusu kullanılacak. Şube, ATM ve mevduat 2024 yılına ait; bu bir yıllık fark raporda sınırlılık olarak yazılacak.
-5. **Fiyat kaynağı.** Veriyi Endeksa.com, Ekonomist dergisi için hazırlamış (6–19 Temmuz 2025 sayısı). Değerler birinci ve ikinci el konutların ortalama m² satış fiyatı, dönem Mayıs 2025. TÜİK verisi değildir; raporda kaynak "Endeksa.com, aktaran Ekonomist" olarak yazılacak.
+5. **Fiyat kaynağı.** [Ekonomist dergisi](https://www.ekonomist.com.tr/makale/konut-fiyatlari-enflasyonu-62018), 6–19 Temmuz 2025 sayısı. Değerler birinci ve ikinci el konutların ortalama m² satış fiyatı, dönem Mayıs 2025.

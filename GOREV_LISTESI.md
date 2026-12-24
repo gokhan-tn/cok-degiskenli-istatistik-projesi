@@ -25,7 +25,7 @@ Görev 2 bitince 3–8 aynı anda yürüyebilir.
 - [x] Yalova'nın satış sayısı (18.683) doğrulandı
 - [x] Karar: satışta konut ve işyeri birlikte kullanılacak
 - [x] Karar: bütün oranlarda 2025 nüfusu kullanılacak
-- [x] Konut fiyatının asıl kaynağı: Endeksa.com (aktaran Ekonomist)
+- [x] Konut fiyatının kaynağı: Ekonomist dergisi
 
 ### 2. Veri hazırlama
 - [ ] `veri/ham_veri.csv` dosyasını oku (`read.csv(..., fileEncoding = "UTF-8")`), 81 il ve eksik değer kontrolü yap
