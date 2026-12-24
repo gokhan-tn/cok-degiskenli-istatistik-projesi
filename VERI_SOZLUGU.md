@@ -1,6 +1,6 @@
 # Veri sözlüğü
 
-Kaynak dosyada 81 il ve 11 sayısal sütun var. Eksik değer ve tekrarlanan il yok.
+Ham veri [veri/ham_veri.csv](veri/ham_veri.csv) dosyasında; sütunlar aşağıdaki kısa adları taşır, değerler Excel ile aynıdır. 81 il ve 11 sayısal sütun var. Eksik değer ve tekrarlanan il yok.
 
 ## Ham sütunlar
 

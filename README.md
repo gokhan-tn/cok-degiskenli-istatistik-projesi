@@ -15,7 +15,7 @@
 | [GOREV_LISTESI.md](GOREV_LISTESI.md) | Görevler, bağımlılıklar, çıktılar ve bitti ölçütleri |
 | [VERI_SOZLUGU.md](VERI_SOZLUGU.md) | Değişkenlerin dönemi, birimi, kaynağı ve kontrol edilecek noktalar |
 
-**Durum:** Planlama aşaması. Veri ve R kodları henüz eklenmedi.
+**Durum:** Planlama aşaması. Ham veri [veri/ham_veri.csv](veri/ham_veri.csv) dosyasında. R kodları henüz eklenmedi.
 
 ## Birlikte çalışma
 

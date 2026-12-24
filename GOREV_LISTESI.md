@@ -28,7 +28,7 @@ Görev 2 bitince 3–8 aynı anda yürüyebilir.
 - [ ] Konut fiyatı haberinin asıl veri kaynağını bul
 
 ### 2. Veri hazırlama
-- [ ] Veriyi oku, sütunlara kısa ad ver, 81 il ve eksik değer kontrolü yap
+- [ ] `veri/ham_veri.csv` dosyasını oku (`read.csv(..., fileEncoding = "UTF-8")`), 81 il ve eksik değer kontrolü yap
 - [ ] `buyuksehir` değişkenini ekle; 30 büyükşehir, 51 diğer il çıktığını doğrula
 - [ ] Altı göstergeyi hesapla, log dönüşümünü uygula (`yabanci_pay` için `log1p`)
 - [ ] Özgün ve dönüştürülmüş değerleri `veri/analiz.csv` olarak kaydet
