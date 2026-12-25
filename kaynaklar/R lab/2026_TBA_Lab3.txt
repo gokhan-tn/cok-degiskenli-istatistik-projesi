@@ -1,0 +1,346 @@
+#### TEMEL BiLEsENLER ANALiZi
+
+####### 1.1. Veri Tanima #######
+
+#### TEMEL BiLEsENLER ANALiZi
+
+####### 1.1. Veri Tanima #######
+require(readxl)
+#polis_orgnl.xlsx dosyası kullanıldı. 
+polis <-read_excel(file.choose()) 
+View(polis)
+head(polis)
+str(polis)
+dim(polis)
+
+
+install.packages("dplyr")
+library(dplyr)
+library(ggplot2)
+library(tidyr)
+install.packages("ggfortify")
+library(ggfortify)
+library(magrittr)
+library(purrr)
+install.packages("DataExplorer")
+library(DataExplorer)
+install.packages("FactoMineR")
+library(FactoMineR)
+install.packages("factoextra")
+library(factoextra)
+
+veri<-polis[2:18]
+#veya
+polis2<- subset(polis, select = -c(No,mezun,cinsiyet,ırk))
+
+summary(veri)
+
+veri %>%
+  keep(is.numeric) %>% 
+  gather() %>% 
+  ggplot(aes(value)) +
+  facet_wrap(~ key, scales = "free") +
+  geom_histogram()
+
+veri %>%
+  keep(is.numeric) %>% 
+  gather() %>% 
+  ggplot(aes(value)) +
+  facet_wrap(~ key, scales = "free") +
+  stat_density()
+
+veri %>%
+  keep(is.numeric) %>% 
+  gather() %>% 
+  ggplot(aes(value)) +
+  facet_wrap(~ key, scales = "free") +
+  geom_boxplot()
+
+
+plot_correlation(veri)
+
+
+
+####### 1.2. Coklu Dogrusal Baglanti Var mi? #######
+
+sigma<-cov(veri)
+sum(diag(sigma))     #toplam varyans ya da varyans kovaryans matrisinin trace (iz) degeri
+
+require(Matrix)
+
+rankMatrix(sigma)
+
+ro<-cor(veri)
+dim(ro)
+det(ro)
+sum(diag(ro))
+rankMatrix(ro)
+
+pairs(veri, pch = 19, col = "darkblue")    #istatistiksel olarak anlamli korelasyona sahip birkac degisken olmali.
+
+library(GGally)
+ggpairs(veri)
+
+
+####### 1.3. Degiskenler coklu Normal Dagiliyorlar mi? #######
+
+library(MVN)
+mvn <- mvn(veri, mvnTest = "mardia", cov = TRUE, multivariatePlot = "qq")
+mvn
+
+mvn <- mvn(veri, mvnTest = "mardia", cov = F, multivariatePlot = "qq")
+mvn
+
+####### 1.4. TBA icin orneklem yeterli mi? #######
+install.packages("REdaS")
+library(REdaS)
+
+psych::KMO(veri)    ###SPSS ciktileri ile karsilastir
+
+bartlett.test<-bart_spher(veri) #
+bartlett.test
+bartlett.test$cormat  #korelasyon matrisi
+
+   
+####### 1.5. Kac Bilesen ile Toplam Varyasyonun Ne Kadari (%) Aciklanabiliyor? #######
+
+####### A. Yamac-Egim (Catell Scree Plot) Grafigi #######
+#Yamaç grafiginin gorsel olarak incelenmesi
+#1.yol 
+require(psych)
+VSS.scree(sigma,main="scree plot")
+
+VSS.scree(ro,main="scree plot")
+
+#2.yol
+
+#kovaryans matrisi ile 
+eigen_cov<-eigen(sigma)$values
+sigma_tba <- eigen_cov / sum(eigen_cov)
+par(mfrow = c(1, 2), mar = c(4, 5, 3, 1))
+plot(sigma_tba,
+     xlab = "Principal Component",
+     ylab = "Proportion of Variance Explained",
+     ylim = c(0, 1),
+     type = "b",
+     main = "Scree plot")
+
+plot(cumsum(sigma_tba),
+     xlab = "Principal Component",
+     ylab = "Cumulative Proportion of\nVariance Explained",
+     ylim = c(0, 1),
+     type = "b",
+     main = "Scree plot")
+
+#korelasyon matrisi ile
+eigen_cor<-eigen(ro)$values
+ro_tba <- eigen_cor / sum(eigen_cor)
+par(mfrow = c(1, 2), mar = c(4, 5, 3, 1))
+plot(ro_tba,
+     xlab = "Principal Component",
+     ylab = "Proportion of Variance Explained",
+     ylim = c(0, 1),
+     type = "b",
+     main = "Scree plot")
+
+plot(cumsum(ro_tba),
+     xlab = "Principal Component",
+     ylab = "Cumulative Proportion of\nVariance Explained",
+     ylim = c(0, 1),
+     type = "b",
+     main = "Scree plot")
+
+####### B. Aciklanan Varyans Kriteri #######
+
+cumsum(eigen_cov / sum(eigen_cov))  #princomp, prcomp fonksiyonlarının icerisinde de bulunmaktadir.
+cumsum(eigen_cor / sum(eigen_cor))
+
+####### C. Kaiser Kriteri ####### Sadece korelasyon matrisi ile TBA yapıldığında anlamli olarak yorumlanmalidir.
+eigen_cor[eigen_cor >= 1]
+
+####### D. Joliffe Kriteri ####### Sadece korelasyon matrisi ile TBA yapıldığında anlamli olarak yorumlanmalidir.
+eigen_cor[eigen_cor >= 0.7]
+
+####### 1.6. PRINCOMP komutu ile TBA Analizi ####### Spektral veya Eigen Bilesenlerine Ayirma yontemi kullaniliyor.
+
+#################### KOVARYANS matrisi ile TBA 
+#1.yol 
+tba.cov<-princomp(veri, cor = FALSE, scores = TRUE)
+summary(tba.cov, loadings = TRUE, cutoff = 0.0)
+tba.cov
+tba.cov$loadings
+tba.cov$scores
+
+describe(veri)
+names(tba.cov) 
+class(tba.cov)
+methods(class = princomp)
+
+
+screeplot(x = tba.cov, type = "lines", main = "Yamac Egrisi")  
+head(tba.cov$scores)
+head(predict(tba.cov))
+
+tba.cov$sdev      #Kok lambda degerleridir. Kareleri, ilgili temel bilesenlerin varyanslarini verir. 
+tba.cov$loadings  #Baskinlik durumlarına gore TBA denklemlerinin olusturulmasi icin kullanilan ağirliklar
+tba.cov$scale
+tba.cov$center    #"center" fonksiyonu, her sütunun ortalamasını çıkararak sütunu merkezileştirir.
+tba.cov$scores    #kovaryans matrisi ile yapılan tba denklemlerine ait skorlar 
+
+# veya
+
+tba.cov1<-princomp(veri)
+summary(tba.cov1)
+tba.cov1$loadings
+tba.cov1$scores
+
+library(factoextra)
+
+fviz_pca_var(tba.cov)
+fviz_pca_ind(tba.cov)
+fviz_pca_biplot(tba.cov)
+
+#2.yol 
+# Kriter secildikten sonra asagidaki kodlar TBA sonuclarindan elde edilen ozvektorleri ve bu ozvektorleri kullanarak ilk bes temel bileseni secer.
+polis_tba_eigen <- eigen(cov(veri))
+tba_loading <- polis_tba_eigen$vectors[, 1:5] # ilk iki temel bilesen secilir.
+#TBA'da ozvektorler direkt Temel bilesen yuklerini verdigi icin bu komutlar calisir, fakat Faktor analizinde durum farklidir.
+#Burada verilen komutlarin ciktilari ile princomp ve prcomp fonksiyonlari ciktilari ile ayni sayilari verse de isaretler farkli !!! olur. Yorumlamada tam tersi yorum yapmanizi saglayabilir.
+
+colnames(tba_loading) <- c("PC1", "PC2","PC3", "PC4", "PC5") # name columns
+rownames(tba_loading) <- colnames(veri) # name rows
+tba_loading #matris, ilk iki temel bileşeni ve bu bileşenlere ait ağırlıkları içerir. 
+
+# Her bir ozvektorun uzunlugu 1'e esit olmali.
+apply(tba_loading^2, 2, sum) 
+
+# prcomp fonksiyonu ile TBA yapıldığında, princomp ile ayni sonuclar elde edilir.
+
+tba.cov2 <- prcomp(veri,center = TRUE,scale. = FALSE)  
+tba.cov2$x
+
+
+#bilesen sayisi??? Ne kadarlik aciklama oranina sahip???
+
+tba.cov<-prcomp(veri,scale=FALSE, rank.=2)   #2 bilesenle sonuc gosterilir. 
+tba.cov$x
+
+
+# İlk polis adayının 1.temel bilesenden aldigi puani hesaplama
+
+veri_df<-data.frame(veri)
+ort<-colMeans(veri_df[sapply(veri_df, is.numeric)])
+
+polis1 <- as.matrix(veri[1,]-ort)
+tba1<-as.matrix(tba_loading[,1])
+
+polis1%*% tba1   #32.63711 1.polisin 1.temel bileşenden aldığı puandır.
+
+
+# İlk polis adayının 2.temel bilesenden aldigi puani hesaplama
+tba2<-as.matrix(tba_loading[,2])
+polis1 %*% tba2     #princomp ve pcomp sonuclari ile aynidir. tba.cov$scores ciktilarindan kontrol edilebilir.
+
+
+ 
+#Temel bilesenler denklemleri yazilir. Kovaryans matrisi ile calistiginizi unutmayiniz.
+#Herbir temel bilesende baskin gelen degiskenlere gore isimlendirilir. 
+#Temel bilesen puanlari (skorlari) hesaplanirken (X-mu)ile temel bilesen yuklerinin carpimindan elde edildigine dikkat ediniz.
+
+#################### KORELASYON matrisi ile TBA 
+
+tba.cor<-princomp(veri, cor = TRUE, scores = TRUE)
+summary(tba.cor, loadings = TRUE, cutoff = 0.0)
+tba.cor
+
+names(tba.cor) 
+class(tba.cor)
+methods(class = princomp)
+
+
+plot(tba.cor, type = "lines", main = "")
+screeplot(x = tba.cor, type = "lines", main = "Yamac Egrisi")  
+head(tba.cor$scores)
+#veya
+head(predict(tba.cor))
+
+# veya
+
+tba.cor1<-princomp(veri)
+summary(tba.cor1)
+
+
+# veya
+
+install.packages("FactoMineR")    #Tekil Değer Ayrım (Singular Value Decomposition) yöntemi ile TBA yapar. 
+library(FactoMineR)               #princomp ve prcomp fonksiyonlarından farklı sonuçlar verir. Yorumlarken dikkat edilmelidir. 
+
+tba.cor2<-PCA(veri, scale.unit=TRUE, ncp=3, graph=F)   
+tba.cor2<-PCA(veri, scale.unit=TRUE, ncp=3, graph=T)   #Degiskenlerle TB grafigi
+
+tba.cor2
+tba.cor2$eig    #Kaiser kriteri, sadece Korelasyon matrisi kullanıldığında kullanılır. 1'den buyuk ozdegerler sayisi
+                #Joliffe kriteri, sadece Korelasyon matrisi kullanıldığında kullanılır.korelasyon matrisinin 0.7'den buyuk ozdegerler sayisi
+
+tba.cor2$var
+tba.cor2$var$cos2
+tba.cor2$var$contrib #hangi degisken hangi temel bilesene ne kadar katki vermis
+tba.cor2$ind
+tba.cor2$ind$coord
+tba.cor2$ind$cos2
+tba.cor2$ind$contrib
+tba.cor2$call
+tba.cor2$call$row.w
+tba.cor2$call$col.w
+
+#Temel bilesenler (yeni degiskenler) ile CDB olmayan yeni veri tabani olusturma
+
+skorlar<-tba.cor$scores
+head(skorlar,41)
+
+katki.deneybirim<-tba.cor2$ind$contrib
+katki.deneybirim
+
+tb1<-skorlar[,1]
+tb2<-skorlar[,2]
+plot(tb1,tb2)
+abline(h = 0, lty = "solid", lwd = 2)
+abline(v = 0, lty = "solid", lwd = 2)
+
+fviz_pca_var(tba.cor2)
+fviz_pca_ind(tba.cor2)
+fviz_pca_biplot(tba.cor2)
+
+#ayni sonuclar prcomp ile
+
+tba.cor2 <- prcomp(veri,center = TRUE,scale. = TRUE)
+tba.cor2
+tba.cor2$rotation  #temel bileşenlerin orijinal değişkenlerle ilişkisini gösteren matrisi gösterir.
+tba.cor2$sdev      #lamdalarin karekokleridir. Lamdalar her temel bilesenin varyansidir da ayni zamanda.
+
+#1.polis adayinin 1.temel bilesenden aldigi puanin hesaplanmasi
+
+Z<-sapply(veri, function(veri) (veri-mean(veri))/sd(veri))
+polis_tba_eigen <- eigen(cor(veri))
+tba_load_cor <- polis_tba_eigen$vectors[, 1:5]
+
+tba1_cor<-as.matrix(tba_load_cor[,1])
+polis1_zskor <- Z[1,]%*% tba1_cor
+
+#1.polis adayinin 2.temel bilesenden aldigi puanin hesaplanmasi
+
+tba2_cor<-as.matrix(tba_load_cor[,2])
+polis1_zskor2 <- Z[1,]%*% tba2_cor
+
+
+plot(Z, xlab = "PC1", ylab = "PC2")
+abline(h = 0, col = "blue")
+abline(v = 0, col = "green")
+points(0.4084137,-0.5676868,pch=19,col="red")
+text(x=0.7584137, y=-0.8676868, "1.polisin 
+                                 iki temel bilesen puanlarinin 
+              kesistigi nokta")
+
+#Temel bilesenler denklemlerini yaziniz. Korelasyon matrisi ile calistiginiza dikkat ediniz.
+#hangi degiskenler hangi temel bilesenlerde baskin? 
+#Temel bilesen puanlari (skorlari) hesaplanirken Z ile temel bilesen yuklerinin carpimindan elde edildigine dikkat ediniz.

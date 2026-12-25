@@ -1,0 +1,570 @@
+##### CDi 2026 Lab2 #######
+
+data(iris)
+head(iris)
+View(iris)
+dim(iris) #print number of rows and columns
+levels(iris$Species) # Display unique Species value
+
+#Klasik Scatter plot çizimi ve sırasıyla farklı gösterimleri
+
+plot(iris[,3:4])
+plot(iris[,3:4], type = "b", col = "red", lwd = 1,
+     main = "Title")
+
+#Scatter1 with rug
+
+require(graphics) # library for rug program
+attach(iris)
+boundA <- range(iris$Petal.Length) * c(.95, 1) # find bounds for plot area
+boundH <- range(iris$Petal.Width) * c(.8, 1)
+plot(iris[,3:4], xlim = boundA, ylim = boundH,# Plot data with bounds
+     axes = FALSE, # Omit the usual axes
+     cex = 0.8, pch = 16, # Plot large solid circles
+     col = "red") # Select color of points
+rug(iris$Petal.Length, side = 1) # Add rug fringes
+rug(iris$Petal.Width, side = 2)
+
+#Scatter 2 with MVN
+
+library(MVA)
+bvbox(iris[,3:4], xlab = "Petal.Length", ylab = "Petal.Width",
+      pch = 19, cex = 0.5, col = "red")
+
+chull(iris[,3:4])
+ch <- chull(iris[,3:4]) # find the indices of the convex hull
+ch <- c(ch,ch[1]) # loop back to the beginning
+plot(iris[,3:4], pch = 19, col = 2,
+     cex = 0.75) # plot the original data
+lines(iris$Petal.Length[ch], iris$Petal.Width[ch],
+      type = "l", col = 3, lwd = 2) # bold, green lines
+
+#Scatter 3
+
+library(aplpack)
+nlev <- 5 # Number of levels
+colors <- heat.colors(8)[3:(nlev+2)]
+head(mtcars)
+dim(mtcars)
+View(mtcars)
+plothulls(mtcars[,4:5], n.hull = nlev, col.hull = colors,
+          xlab = "mpg", ylab = "cyl",
+          lty.hull = 1:nlev, density = NA, col = 0, main = " ")
+points(mtcars[,4:5], pch = 16, cex = 1, col = "blue")
+
+#Multi Scatter Plot with Pairs
+pairs(iris[, 1:5], 
+      col = as.integer(iris$Species),  
+      pch = 18)
+
+#Hamburger verisi ile sırasıyla multi scatter ve Star plot çizimi
+menu<-read.csv('menu.csv') 
+hamburger<-cbind(menu[,c(1,5,4,6,8,13,15,20)])
+dim(hamburger)
+pairs(hamburger[,2:8], pch = 16, col = "red")
+pairs(hamburger[,2:8], lwd = 3, pch = 16, cex = 0.75, col = "red",
+      gap = 0, xaxt = "n", yaxt = "n",
+      panel = panel.smooth, col.smooth = "blue")
+
+library(aplpack)
+bagplot.pairs(hamburger[ , 5 : 8], gap = 0, col.baghull = "green")
+
+library(graphics) # for the stars program
+palette(rainbow(7)) # set colors
+burs <- hamburger[ order(-hamburger$Calories), ]# order by Cal, decreasing
+stars( burs, len=1, cex=0.5, key.loc=c(12.5, 2),
+       labels=row.names(burs), draw.segments=TRUE)
+
+#Parallel coordinate plot for iris data
+
+library(MASS)
+ir <- rbind(iris3[ , , 1], iris3[ , , 2], iris3[ , , 3])
+parcoord(log(ir)[ , c(3, 4, 1, 2)], # Order the axes
+         col = c(rep("red", 50), rep("green", 50), rep("blue", 50)))
+
+#iris datası için Scatter Matrix plot 
+
+install.packages("ggplot2")
+library(ggplot2)
+install.packages("GGally")
+library(GGally)
+install.packages("psych")
+library(psych)
+
+iris[,c(2,1:4)]
+
+
+Scatter_Matrix <- ggpairs(iris,columns = c(5,2:4), 
+                          title = "Scatter Plot Matrix for iris Dataset", 
+                          axisLabels = "show") 
+ggsave("Scatter plot matrix.png", Scatter_Matrix, width = 7, 
+       height = 7, units = "in") 
+Scatter_Matrix
+
+Scatter_Matrix <- pairs.panels(
+  iris[, c(5, 1:4)],
+  main = "Scatter Plot Matrix for iris Dataset",
+  labels = c("Species","Sepal.Length", "Sepal.Width", "Petal.Length", "Petal.Width"),
+  cex.labels = 1.5
+)
+ggsave("scatter plot matrix.png", Scatter_Matrix, width = 7, height = 7, units = "in") 
+
+
+#Boxplot
+
+gg_color_hue <- function(n) {
+  hues = seq(15, 375, length = n + 1)
+  hcl(h = hues, l = 65, c = 100)[1:n]
+} #renk paletini oluşturan fonksiyon
+
+(col <- gg_color_hue(3))
+op <- par(mfrow=c(1, 4)) #grafik için 1 satır 4 sutun belirler
+for (response in names(iris)[1:4]){
+  boxplot(iris[, response] ~ Species, data=iris, # faktör değişkeni (Species) üzerinde her bir sayısal değişkenin kutu grafiğini çizer.
+          ylab=NULL,
+          axes=FALSE,
+          col=col,
+          main = response,
+          cex.lab = 1.5)
+  box()
+  axis(2)
+  axis(1, at=1:3, labels=c("setosa", "vers.", "virginica"))
+}  #for döngüsü her bir özellik(response için kutu grafiğini çizdirir)
+par(op)
+
+#Contour plot with iris data
+ggplot(iris, aes(x=Sepal.Length, y=Petal.Length, color=Species)) + geom_point() + geom_density2d()
+
+#........................%%%..............................................
+#Contour plot çizimi
+library(plotly)
+x <- rnorm(200)
+y <- rnorm(200)
+s <- subplot(
+  plot_ly(x = x, type = "histogram"),
+  plotly_empty(),
+  plot_ly(x = x, y = y, type = "histogram2dcontour"),
+  plot_ly(y = y, type = "histogram"),
+  nrows = 2, heights = c(0.2, 0.8), widths = c(0.8, 0.2), margin = 0,
+  shareX = TRUE, shareY = TRUE, titleX = FALSE, titleY = FALSE
+)
+fig <- layout(s, showlegend = FALSE)
+
+fig
+
+#Scatter example with contour plot for iris data
+plot(iris[,1],iris[,3], pch=20, col=rainbow(3)[iris[,5]], cex=1.8)
+
+library(car)
+plot(iris[,1],iris[,3], pch=20, col=rainbow(3)[iris[,5]], cex=1.8)
+dataEllipse(iris[,1],iris[,3],factor(iris[,5]), levels=c(0.70,0.85,0.95),
+            plot.points=FALSE, col=rainbow(3), group.labels=NA, center.pch=FALSE)
+
+plot(iris[,1],iris[,3],pch=NA)
+dataEllipse(iris[,1],iris[,3],factor(iris[,5]), levels=c(seq(0.15,0.95,0.2), 0.995),
+            plot.points=FALSE, col=rainbow(3), group.labels=NA, 
+            center.pch=FALSE, fill=TRUE, fill.alpha=0.15, lty=1, lwd=1)
+
+
+plot(iris[,1],iris[,3],pch=NA)
+dataEllipse(iris[,1],iris[,3],factor(iris[,5]), levels=seq(0.11,0.99,0.02),
+            plot.points=FALSE, col=rainbow(3), group.labels=NA, 
+            center.pch=FALSE, fill=TRUE, fill.alpha=0.05, lty=0)
+
+
+
+plot(iris[,1],iris[,3],pch=NA)
+dataEllipse(iris[,1],iris[,3],factor(iris[,5]),levels=c(seq(0.15,0.95,0.2), 0.995),
+            plot.points=FALSE, col=rainbow(3), group.labels=NA,
+            center.pch=FALSE, fill=TRUE, fill.alpha=0.15, lty=1, lwd=1)
+## Now add labels
+for(i in unique(iris[,5])) {
+  text(mean(x[iris[,5]==i]), mean(y[iris[,5]==i]), labels=i) 
+}
+
+
+#MVN paketi ve normallik varsayım kontrolü
+
+
+
+library(MVN)
+setosa <- iris[1:50, 1:4]# setosa subset of the Iris data
+
+#with Mardia's MVN test
+result <- mvn(data = setosa, mvnTest = "mardia",multivariatePlot = "qq")
+result$multivariateNormality
+
+#with Henze-Zirkler’s MVN test
+result <- mvn(data = setosa, mvnTest = "hz")
+result$multivariateNormality
+
+#createunivariateQ-Qplots
+result<-mvn(data=setosa,mvnTest="royston",univariatePlot="qqplot")
+
+#createunivariatehistogramplots
+result<-mvn(data=setosa,mvnTest="royston",univariatePlot="histogram")
+
+
+result <- mvn(data = setosa, mvnTest = "royston",  
+              univariateTest = "SW", desc = TRUE)
+result$univariateNormality
+result$Descriptives
+
+
+setosa2 <- iris[1:50, 1:2] 
+# perspective plot
+result <- mvn(setosa2, mvnTest = "hz", multivariatePlot = "persp") 
+# contour plot
+result <- mvn(setosa2, mvnTest = "hz", multivariatePlot = "contour")
+
+#outlier 
+virginica <- iris[101:150, 1:3]
+#Mahalanobisdistance
+result <- mvn(data = virginica, mvnTest = "hz", 
+              multivariateOutlierMethod = "quan")
+#Adj Mahalanobisdistance
+result <- mvn(data = virginica, mvnTest = "hz",
+              multivariateOutlierMethod = "adj")
+
+head(iris)
+result <- mvn(data = iris, subset = "Species", mvnTest = "hz")
+result$multivariateNormality
+
+#iste istatistik youtube kanalında Çdi oynatma listesinde video 7-11 grafikleri, 
+#esinfiruzan.wixsite.com/website/dersler-1 dosyaları çalışılacak. 
+
+##### CDi 18 Ekim 2023 Lab2 #######
+library(graphics)
+library(MVA)
+library(aplpack)
+library(MASS)
+library(ggplot2)
+library(GGally)
+library(psych)
+library(plotly)
+library(car)
+library(MVN)
+
+data(iris)
+head(iris)
+View(iris)
+dim(iris) #print number of rows and columns
+levels(iris$Species) # Display unique Species value
+
+#Klasik Scatter plot çizimi ve sırasıyla farklı gösterimleri
+
+plot(iris[,3:4])
+plot(iris[,3:4], type = "b", col = "red", lwd = 1,
+     main = "Title")
+
+#Scatter1 with rug
+
+require(graphics) # library for rug program
+attach(iris)
+boundA <- range(iris$Petal.Length) * c(.95, 1) # find bounds for plot area
+boundH <- range(iris$Petal.Width) * c(.8, 1)
+plot(iris[,3:4], xlim = boundA, ylim = boundH,# Plot data with bounds
+     axes = FALSE, # Omit the usual axes
+     cex = 0.8, pch = 16, # Plot large solid circles
+     col = "red") # Select color of points
+rug(iris$Petal.Length, side = 1) # Add rug fringes
+rug(iris$Petal.Width, side = 2)
+
+#Scatter 2 with MVN
+
+library(MVA)
+bvbox(iris[,3:4], xlab = "Petal.Length", ylab = "Petal.Width",
+      pch = 19, cex = 0.5, col = "red")
+
+chull(iris[,3:4])
+ch <- chull(iris[,3:4]) # find the indices of the convex hull
+ch <- c(ch,ch[1]) # loop back to the beginning
+plot(iris[,3:4], pch = 19, col = 2,
+     cex = 0.75) # plot the original data
+lines(iris$Petal.Length[ch], iris$Petal.Width[ch],
+      type = "l", col = 3, lwd = 2) # bold, green lines
+
+#Scatter 3
+
+library(aplpack)
+nlev <- 5 # Number of levels
+colors <- heat.colors(8)[3:(nlev+2)]
+head(mtcars)
+dim(mtcars)
+View(mtcars)
+plothulls(mtcars[,4:5], n.hull = nlev, col.hull = colors,
+          xlab = "mpg", ylab = "cyl",
+          lty.hull = 1:nlev, density = NA, col = 0, main = " ")
+points(mtcars[,4:5], pch = 16, cex = 1, col = "blue")
+
+#Multi Scatter Plot with Pairs
+pairs(iris[, 1:5], 
+      col = as.integer(iris$Species),  
+      pch = 18)
+
+#Hamburger verisi ile sırasıyla multi scatter ve Star plot çizimi
+menu<-read.csv('menu.csv') 
+hamburger<-cbind(menu[,c(1,5,4,6,8,13,15,20)])
+dim(hamburger)
+pairs(hamburger[,2:8], pch = 16, col = "red")
+pairs(hamburger[,2:8], lwd = 3, pch = 16, cex = 0.75, col = "red",
+      gap = 0, xaxt = "n", yaxt = "n",
+      panel = panel.smooth, col.smooth = "blue")
+
+library(aplpack)
+bagplot.pairs(hamburger[ , 5 : 8], gap = 0, col.baghull = "green")
+
+library(graphics) # for the stars program
+palette(rainbow(7)) # set colors
+burs <- hamburger[ order(-hamburger$Calories), ]# order by Cal, decreasing
+stars( burs, len=1, cex=0.5, key.loc=c(12.5, 2),
+       labels=row.names(burs), draw.segments=TRUE)
+
+#Parallel coordinate plot for iris data
+
+library(MASS)
+ir <- rbind(iris3[ , , 1], iris3[ , , 2], iris3[ , , 3])
+parcoord(log(ir)[ , c(3, 4, 1, 2)], # Order the axes
+         col = c(rep("red", 50), rep("green", 50), rep("blue", 50)))
+
+#iris datası için Scatter Matrix plot 
+
+
+library(ggplot2)
+library(GGally)
+library(psych)
+
+iris[,c(2,1:4)]
+
+
+Scatter_Matrix <- ggpairs(iris,columns = c(5,2:4), 
+                          title = "Scatter Plot Matrix for iris Dataset", 
+                          axisLabels = "show") 
+ggsave("Scatter plot matrix.png", Scatter_Matrix, width = 7, 
+       height = 7, units = "in") 
+Scatter_Matrix
+
+Scatter_Matrix <- pairs.panels(
+  iris[, c(5, 1:4)],
+  main = "Scatter Plot Matrix for iris Dataset",
+  labels = c("Species","Sepal.Length", "Sepal.Width", "Petal.Length", "Petal.Width"),
+  cex.labels = 1.5
+)
+ggsave("scatter plot matrix.png", Scatter_Matrix, width = 7, height = 7, units = "in") 
+
+
+#Boxplot
+
+gg_color_hue <- function(n) {
+  hues = seq(15, 375, length = n + 1)
+  hcl(h = hues, l = 65, c = 100)[1:n]
+} #renk paletini oluşturan fonksiyon
+
+(col <- gg_color_hue(3))
+op <- par(mfrow=c(1, 4)) #grafik için 1 satır 4 sutun belirler
+for (response in names(iris)[1:4]){
+  boxplot(iris[, response] ~ Species, data=iris, # faktör değişkeni (Species) üzerinde her bir sayısal değişkenin kutu grafiğini çizer.
+          ylab=NULL,
+          axes=FALSE,
+          col=col,
+          main = response,
+          cex.lab = 1.5)
+  box()
+  axis(2)
+  axis(1, at=1:3, labels=c("setosa", "vers.", "virginica"))
+}  #for döngüsü her bir özellik(response için kutu grafiğini çizdirir)
+par(op)
+
+#Contour plot with iris data
+ggplot(iris, aes(x=Sepal.Length, y=Petal.Length, color=Species)) + geom_point() + geom_density2d()
+
+#........................%%%..............................................
+#Contour plot çizimi
+library(plotly)
+x <- rnorm(200)
+y <- rnorm(200)
+s <- subplot(
+  plot_ly(x = x, type = "histogram"),
+  plotly_empty(),
+  plot_ly(x = x, y = y, type = "histogram2dcontour"),
+  plot_ly(y = y, type = "histogram"),
+  nrows = 2, heights = c(0.2, 0.8), widths = c(0.8, 0.2), margin = 0,
+  shareX = TRUE, shareY = TRUE, titleX = FALSE, titleY = FALSE
+)
+fig <- layout(s, showlegend = FALSE)
+
+fig
+
+#Scatter example with contour plot for iris data
+plot(iris[,1],iris[,3], pch=20, col=rainbow(3)[iris[,5]], cex=1.8)
+
+library(car)
+plot(iris[,1],iris[,3], pch=20, col=rainbow(3)[iris[,5]], cex=1.8)
+dataEllipse(iris[,1],iris[,3],factor(iris[,5]), levels=c(0.70,0.85,0.95),
+            plot.points=FALSE, col=rainbow(3), group.labels=NA, center.pch=FALSE)
+
+plot(iris[,1],iris[,3],pch=NA)
+dataEllipse(iris[,1],iris[,3],factor(iris[,5]), levels=c(seq(0.15,0.95,0.2), 0.995),
+            plot.points=FALSE, col=rainbow(3), group.labels=NA, 
+            center.pch=FALSE, fill=TRUE, fill.alpha=0.15, lty=1, lwd=1)
+
+
+plot(iris[,1],iris[,3],pch=NA)
+dataEllipse(iris[,1],iris[,3],factor(iris[,5]), levels=seq(0.11,0.99,0.02),
+            plot.points=FALSE, col=rainbow(3), group.labels=NA, 
+            center.pch=FALSE, fill=TRUE, fill.alpha=0.05, lty=0)
+
+
+
+plot(iris[,1],iris[,3],pch=NA)
+dataEllipse(iris[,1],iris[,3],factor(iris[,5]),levels=c(seq(0.15,0.95,0.2), 0.995),
+            plot.points=FALSE, col=rainbow(3), group.labels=NA,
+            center.pch=FALSE, fill=TRUE, fill.alpha=0.15, lty=1, lwd=1)
+## Now add labels
+for(i in unique(iris[,5])) {
+  text(mean(x[iris[,5]==i]), mean(y[iris[,5]==i]), labels=i) 
+}
+
+
+#MVN paketi ve normallik varsayım kontrolü
+
+
+
+library(MVN)
+setosa <- iris[1:50, 1:4]# setosa subset of the Iris data
+
+#with Mardia's MVN test
+result <- mvn(data = setosa, mvnTest = "mardia",multivariatePlot = "qq")
+result$multivariateNormality
+
+#with Henze-Zirkler’s MVN test
+result <- mvn(data = setosa, mvnTest = "hz")
+result$multivariateNormality
+
+#createunivariateQ-Qplots
+result<-mvn(data=setosa,mvnTest="royston",univariatePlot="qqplot")
+
+#createunivariatehistogramplots
+result<-mvn(data=setosa,mvnTest="royston",univariatePlot="histogram")
+
+
+result <- mvn(data = setosa, mvnTest = "royston",  
+              univariateTest = "SW", desc = TRUE)
+result$univariateNormality
+result$Descriptives
+
+
+setosa2 <- iris[1:50, 1:2] 
+# perspective plot
+result <- mvn(setosa2, mvnTest = "hz", multivariatePlot = "persp") 
+# contour plot
+result <- mvn(setosa2, mvnTest = "hz", multivariatePlot = "contour")
+
+#outlier 
+virginica <- iris[101:150, 1:3]
+#Mahalanobisdistance
+result <- mvn(data = virginica, mvnTest = "hz", 
+              multivariateOutlierMethod = "quan")
+#Adj Mahalanobisdistance
+result <- mvn(data = virginica, mvnTest = "hz",
+              multivariateOutlierMethod = "adj")
+
+head(iris)
+result <- mvn(data = iris, subset = "Species", mvnTest = "hz")
+result$multivariateNormality
+
+#iste istatistik youtube kanalında Çdi oynatma listesinde video 7-11 grafikleri, 
+#esinfiruzan.wixsite.com/website/dersler-1 dosyaları çalışılacak. 
+
+###############
+
+
+#QQ plot i el ile olusturma
+x=c(0.41,-1,-0.10,1.26,0.62,0.16,1.54,0.8,2.3,1.71)
+n=length(x)
+j=order(order(x))
+p=(j-1/2)/n
+theo=qnorm(p)
+plot(x,theo)
+
+
+#yada direk 
+qqnorm(x,datax=T)
+
+#QQ plot a line ekleme
+qqline(x,datax=T)
+
+
+#bizim istedigimiz kantil hesabi
+quantile(x,seq(0.05,0.95,0.10),type=5)
+
+
+#korelasyon testi
+res=cor.test(x, theo)
+res
+
+library(ggpubr)
+ggqqplot(x)
+
+
+#iki degiskenli normal dagilim testi (mahalanobis)
+XX=matrix(c(126974,96933,86656,63438,55264,50976,39069,36156,35209,32416,4224,3835,3510,3758,3939,1809,2946,359,2480,2413),10,2)
+means=apply(XX,2,mean)
+Sigma=cov(XX)
+D2=mahalanobis(XX,means,Sigma)
+
+#mahalanobis uzaklık matrisi
+ort<-matrix(means)
+bir<-matrix(1,nrow=10)
+ters<-solve(Sigma)
+mahalanobismatris<-(XX-t(ort%*%t(bir)))%*%ters%*%(t(XX)-ort%*%t(bir))
+mahalanobismatris
+diag(mahalanobismatris)
+
+
+
+n=length(D2)
+j=order(order(D2))
+p=(j-1/2)/n
+theoD2=qchisq(p,df=2)
+plot(D2,theoD2)
+
+
+#mvnTest paketi ile
+library(mvnTest)
+HZ.test(XX)
+R.test(XX)
+DH.test(XX)
+
+shapiro.test(XX[,1])
+shapiro.test(XX[,2])
+shapiro.test(XX)
+
+library(MVN)
+mvn(XX)
+mvnTest::HZ.test(data=XX,qqplot = FALSE)   
+mvnTest::R.test(data=XX,qqplot=TRUE)     
+mvnTest::DH.test(data=XX,qqplot=TRUE)
+
+###Kontör Çizimi#####
+
+XX
+Sigma=cov(XX)
+x<-XX[,1]
+y<-XX[,2]
+
+library(plotly)
+
+s <- subplot(
+  plot_ly(x = x, type = "histogram"),
+  plotly_empty(),
+  plot_ly(x = x, y = y, type = "histogram2dcontour"),
+  plot_ly(y = y, type = "histogram"),
+  nrows = 2, heights = c(0.2, 0.8), widths = c(0.8, 0.2), margin = 0,
+  shareX = TRUE, shareY = TRUE, titleX = FALSE, titleY = FALSE
+)
+fig <- layout(s, showlegend = FALSE)
+
+fig
+
+eigen(Sigma)
