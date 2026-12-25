@@ -7,7 +7,7 @@
 | 1 | Kaynak ve birim kontrolü | – | Güncel `VERI_SOZLUGU.md` | | ☑ |
 | 2 | Veri hazırlama | 1 | `R/01_veri_hazirlama.R`, `veri/analiz.csv` | | ☑ |
 | 3 | Betimsel analiz | 2 | `R/02_betimsel.R`, `R/02a_isi_haritasi.R` | | ☑ |
-| 4 | Temel bileşenler analizi | 2 | `R/03_tba.R` | | ☐ |
+| 4 | Temel bileşenler analizi | 2 | `R/03_tba.R` | | ☑ |
 | 5 | Faktör analizi | 2 | `R/04_faktor.R` | | ☐ |
 | 6 | Kümeleme | 2 | `R/05_kumeleme.R` | | ☐ |
 | 7 | Grup karşılaştırması | 2 | `R/06_grup_karsilastirma.R` | | ☐ |
@@ -41,11 +41,11 @@ Görev 2 bitince 3–8 aynı anda yürüyebilir.
 - [x] Mahalanobis uzaklığıyla uç iller
 
 ### 4. Temel bileşenler analizi
-- [ ] Standartlaştırmanın yapıldığını ve nedenini yaz
-- [ ] Özdeğer, açıklanan ve birikimli varyans tablosu
-- [ ] Yamaç grafiği ve paralel analiz
-- [ ] Bileşen sayısını gerekçelendir, öne çıkan yükleri yorumla
-- [ ] İl adlarıyla biplot
+- [x] Standartlaştırmanın yapıldığını ve nedenini yaz
+- [x] Özdeğer, açıklanan ve birikimli varyans tablosu
+- [x] Yamaç grafiği ve paralel analiz
+- [x] Bileşen sayısını gerekçelendir, öne çıkan yükleri yorumla
+- [x] İl adlarıyla biplot
 
 ### 5. Faktör analizi
 - [ ] KMO (genel ve değişken bazında) ve Bartlett testi
