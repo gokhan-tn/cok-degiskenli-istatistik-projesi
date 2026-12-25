@@ -4,7 +4,7 @@ Tabloları ve grafikleri [R/05_kumeleme.R](../R/05_kumeleme.R) üretir. Başka y
 
 ## Kısa özet (hocaya anlatırken)
 
-> 81 ili 10 standartlaştırılmış göstergeyle üç kümeye ayırdık: düşük (15 il), orta (47 il) ve yüksek (19 il). k-ortalamalar ile Ward yöntemi 81 ilin 69'unu aynı kümeye koydu. Ortalama silüet 0,29: kümeler var ama sınırları keskin değil, iller kademeli bir geçiş gösteriyor.
+> 81 ili 10 standartlaştırılmış göstergeyle üç kümeye ayırdık: düşük (15 il), orta (47 il) ve yüksek (19 il). k-ortalamalar ile Ward yöntemi 81 ilin 69'unu aynı kümeye koydu. Ortalama silüet 0,29; derste verilen ölçüye göre bu zayıf bir yapı (0,51'in altı). Kümeler var ama sınırları keskin değil, iller kademeli bir geçiş gösteriyor.
 
 ## 1. Ne kullandık, neden?
 
@@ -12,7 +12,7 @@ Tabloları ve grafikleri [R/05_kumeleme.R](../R/05_kumeleme.R) üretir. Başka y
 |---|---|
 | 10 gösterge, standartlaştırılmış | Birimler farklı; standartlaştırmazsak büyük sayılı gösterge uzaklığı belirler |
 | Öklid uzaklığı | Ward ve k-ortalamalar bu uzaklığa dayanır |
-| Ward (hiyerarşik) | Küme içi değişkenliği en az artıran birleşmeyi seçer, dendrogram verir |
+| Ward (hiyerarşik) | Küme içi değişkenliği en az artıran birleşmeyi seçer. Birleştirme katsayısı en yüksek yöntem: Ward 0,93; tam 0,86; ortalama 0,75; tek bağlantı 0,58 |
 | k-ortalamalar (son kümeler) | İlleri kümeler arasında yeniden dağıtabilir; üç kümede silüeti Ward'dan yüksek (0,29'a karşı 0,25) |
 
 Büyükşehir statüsü kümelemeye girmedi. TBA veya faktör puanlarını değil göstergelerin kendisini kullandık, böylece bilgi kaybı olmadı.
@@ -39,7 +39,22 @@ Büyükşehir statüsü kümelemeye girmedi. TBA veya faktör puanlarını deği
 
 ![Küme profili](../cikti/kume_profil.png)
 
-Küme ortancaları, özgün birimlerle:
+Küme **ortalamaları**, özgün birimlerle:
+
+| Gösterge | Düşük (15) | Orta (47) | Yüksek (19) |
+|---|---|---|---|
+| Şube (100 bin kişiye) | 4,8 | 10,0 | 11,6 |
+| ATM (100 bin kişiye) | 24,2 | 46,8 | 69,3 |
+| Mevduat (TL/kişi) | 33.373 | 90.821 | 175.122 |
+| Döviz bürosu (100 bin kişiye) | 0,27 | 0,49 | 1,17 |
+| Konut fiyatı (TL/m²) | 19.734 | 24.146 | 36.083 |
+| Satış (1000 kişiye) | 14,6 | 19,7 | 28,9 |
+| Yabancı payı (%) | 0,02 | 0,08 | 1,40 |
+| GSYH (TL/kişi) | 255.644 | 367.719 | 539.512 |
+| İstihdam (%) | 40,0 | 49,1 | 50,8 |
+| Taşıt (1000 kişiye) | 134 | 381 | 462 |
+
+Küme **ortancaları**:
 
 | Gösterge | Düşük (15) | Orta (47) | Yüksek (19) |
 |---|---|---|---|
@@ -53,6 +68,8 @@ Küme ortancaları, özgün birimlerle:
 | GSYH (TL/kişi) | 247.416 | 364.851 | 526.553 |
 | İstihdam (%) | 40,3 | 48,5 | 50,2 |
 | Taşıt (1000 kişiye) | 102 | 373 | 466 |
+
+Ortalama ve ortanca kümeleri aynı sıraya koyuyor. Yüksek kümede yabancı payı ve mevduat ortalaması ortancanın epey üstünde; Antalya ve İstanbul gibi iller ortalamayı yukarı çekiyor.
 
 - **Küme 1, düşük:** Adıyaman, Ağrı, Batman, Bingöl, Bitlis, Diyarbakır, Hakkari, Iğdır, Mardin, Muş, Osmaniye, Siirt, Şanlıurfa, Şırnak, Van. Bütün göstergelerde en düşük küme.
 - **Küme 2, orta:** Kalan 47 il. Türkiye ortalamasına yakın.
@@ -76,6 +93,8 @@ Küme ortancaları, özgün birimlerle:
 
 Hiçbir il düşükten yükseğe atlamıyor; anlaşmazlık yalnız komşu kümeler arasında. En belirsiz sınır orta ile yüksek arasında.
 
+**Üçüncü kontrol, PAM:** Uç değerlere daha dayanıklı bu yöntem de 81 ilin 68'ini aynı kümeye koydu. Burada da hiçbir il düşükten yükseğe atlamıyor. PAM'ın silüeti 0,26, yani k-ortalamalar daha iyi.
+
 ## 5. Silüet
 
 ![Silüet](../cikti/kume_siluet.png)
@@ -88,6 +107,8 @@ Silüet 1'e yaklaştıkça il kümesine iyi oturur, 0 civarı sınırdadır, neg
 | Orta | 0,33 |
 | Yüksek | 0,10 |
 | **Genel** | **0,29** |
+
+Derste verilen ölçü: 0,70 üstü güçlü, 0,51–0,70 kabul edilebilir, 0,51 altı zayıf. **Bizim üç kümemiz de zayıf aralıkta;** raporda böyle yazın.
 
 - Düşük küme en belirgin grup.
 - **Yüksek küme dağınık.** İstanbul, Antalya ve Muğla ile Kırklareli ve Bolu aynı kümede ama birbirine pek benzemiyor.
@@ -107,5 +128,5 @@ Yüksek kümenin çoğu büyükşehir, ama Diyarbakır, Mardin, Şanlıurfa ve V
 
 - **k-ortalamalar rastgele başlar, sonuç değişmez mi?** Kodda 100 farklı başlangıç deneniyor ve `set.seed(123)` sabit. Ayrı bir kontrolde (bu koddan değil) üç algoritma ve üç tohumla hep aynı kümeler çıktı.
 - **Kümeler arası farkı neden test etmediniz?** Kümeleri zaten bu göstergelerle kurduk. Aynı göstergelerle test etmek farkı baştan garanti eder, p değeri anlamsız olur.
-- **Silüet 0,29 düşük değil mi?** Evet, zayıf bir yapı. İller keskin gruplar değil, düşükten yükseğe bir geçiş oluşturuyor. TBA'da tek bileşenin %60,9 açıklaması da bununla uyumlu.
+- **Silüet 0,29 düşük değil mi?** Evet, derste verilen ölçüye göre zayıf (0,51'in altı). Denediğimiz 2–6 kümenin hiçbiri 0,51'e ulaşmıyor; en yükseği iki kümeli Ward (0,39). İller keskin gruplar değil, düşükten yükseğe bir geçiş oluşturuyor. TBA'da tek bileşenin %60,9 açıklaması da bununla uyumlu.
 - **Uç iller sonucu bozdu mu?** Hayır. 7 uç ili çıkarınca kalan 74 ilin 71'i aynı kümede. Ama log yapılmazsa ya da 7 göstergeyle yüksek küme küçülüyor. Ayrıntı: [duyarlılık notları](duyarlilik_notlari.md).

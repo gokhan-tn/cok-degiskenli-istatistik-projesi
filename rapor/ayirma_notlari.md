@@ -92,5 +92,6 @@ Tabloları ve grafikleri [R/07_ayirma_analizi.R](../R/07_ayirma_analizi.R) üret
 ## Gelebilecek sorular
 
 - **Neden eğitim/test ayrımı yapmadınız?** 81 il az. Üçte birini teste ayırsak modele yaklaşık 20 büyükşehir kalırdı. Birini dışarıda bırakan çapraz doğrulama bütün illeri hem eğitimde hem testte kullanır.
+- **Eğitim/test ayrımıyla sonuç ne olurdu?** Ayrı bir kontrolde (bu koddan değil) illeri 200 kez rastgele %70 eğitim, %30 test olarak böldük. Ortalamada diğer illerin %74,5'i, büyükşehirlerin %60,0'ı doğru çıktı. Büyükşehir oranı bölmeden bölmeye çok oynuyor (standart sapma 17 puan); tek bir bölmeye güvenmemek için çapraz doğrulama kullandık.
 - **H₀ reddedildi, neden tahmin mükemmel değil?** Ortalamaların farklı olması, grupların ayrık olması demek değil. Gruplar büyük ölçüde iç içe.
 - **Kümeleri neden sınıf olarak kullanmadınız?** Kümeleri aynı göstergelerden ürettik. Onları tahmin etmek başarıyı yapay olarak yükseltir.

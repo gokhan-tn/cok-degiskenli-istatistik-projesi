@@ -4,7 +4,7 @@
 # Girdi : veri/analiz.csv   (önce R/01_veri_hazirlama.R çalışmış olmalı)
 # Çıktı : cikti/faktor_kmo.csv, cikti/faktor_karsilastirma.csv,
 #         cikti/faktor_yukler.csv, cikti/faktor_puanlar.csv,
-#         cikti/faktor_yukler.png
+#         cikti/faktor_ml.csv, cikti/faktor_yukler.png
 # Ek paket gerekmez. KMO, Bartlett ve temel eksen yöntemi, adımları
 # görünsün diye aşağıda kendi formülleriyle yazıldı.
 # =====================================================================
@@ -114,11 +114,14 @@ stopifnot(all.equal(unname(rowSums(L^2)), unname(fa$h2), tolerance = 1e-6))
 yukler <- data.frame(gosterge = adlar, F1 = round(L[, 1], 2), F2 = round(L[, 2], 2),
                      h2 = round(fa$h2, 2), ozgul = round(1 - fa$h2, 2),
                      row.names = NULL)
-# Yükü en az 0,50 olan faktöre ait sayıyoruz.
-guclu <- abs(L) >= 0.50
-yukler$ait <- ifelse(rowSums(guclu) == 2, "ikisi",
-              ifelse(rowSums(guclu) == 0, "zayıf",
-              ifelse(guclu[, 1], "F1", "F2")))
+# Derste kullanılan kural: gösterge en büyük yükünün olduğu faktöre aittir;
+# 0,40'ın altındaki yükler dikkate alınmaz.
+esik <- 0.40
+stopifnot(all(apply(abs(L), 1, max) >= esik))    # her gösterge bir faktöre giriyor
+en_buyuk <- max.col(abs(L))
+yukler$ait <- colnames(L)[en_buyuk]
+# Öteki faktördeki yükü de 0,40'ı aşıyor mu? (çapraz yük)
+yukler$capraz <- ifelse(rowSums(abs(L) >= esik) == 2, "evet", "")
 yukler <- yukler[order(-L[, 1]), ]
 print(yukler, row.names = FALSE)
 write.csv(yukler, "cikti/faktor_yukler.csv", row.names = FALSE, fileEncoding = "UTF-8")
@@ -137,14 +140,15 @@ ciz_yukler <- function() {
     plot(NA, xlim = c(0, 1.05), ylim = c(0.5, p + 0.5), yaxt = "n", bty = "n",
          xlab = "Faktör yükü", ylab = "", main = baslik[f], cex.main = 1)
     rect(0, 1:p - 0.32, v, 1:p + 0.32, border = NA,
-         col = ifelse(v >= 0.50, "#257de0", "#cfcfcf"))
+         col = ifelse(en_buyuk[s] == f, "#257de0",
+               ifelse(v >= esik, "#a9cbf3", "#dddddd")))
     axis(2, at = 1:p, labels = names(v), las = 1, tick = FALSE, line = -0.5)
     text(v, 1:p, sub(".", ",", sprintf("%.2f", v), fixed = TRUE),
          pos = 4, cex = 0.8, xpd = NA)
   }
   mtext("Hangi göstergeler hangi faktörde toplanıyor?", outer = TRUE, side = 3,
         line = 1.8, adj = 0.02, font = 2, cex = 1.2)
-  mtext("Temel eksen + varimax. Mavi: yük en az 0,50. Gri: daha zayıf.",
+  mtext("Koyu mavi: göstergenin ait olduğu faktör. Açık mavi: öteki faktörde de 0,40 ve üstü. Gri: 0,40'ın altı.",
         outer = TRUE, side = 3, line = 0.5, adj = 0.02, cex = 0.85, col = "#555555")
 }
 png("cikti/faktor_yukler.png", width = 1900, height = 1100, res = 180)
@@ -166,7 +170,33 @@ colnames(pro_yuk) <- c("F1", "F2")
 print(round(pro_yuk, 2))
 
 # ---------------------------------------------------------------------
-# ADIM 6: İllerin faktör puanları (regresyon yöntemi)
+# ADIM 6: Kontrol - en çok olabilirlik (ML) aynı faktörleri veriyor mu?
+# ---------------------------------------------------------------------
+# ML normallik varsayar, verimiz bunu sağlamıyor; bu yüzden ana yöntem değil.
+# Testin H0'ı: "bu kadar faktör yeterli". Normallik olmadığı için p temkinli okunur.
+ml_test <- do.call(rbind, lapply(1:4, function(m) {
+  f <- factanal(X, factors = m, rotation = "none")
+  data.frame(faktor = m, ki_kare = round(unname(f$STATISTIC), 1), sd = f$dof,
+             p = signif(unname(f$PVAL), 2),
+             en_yuksek_h2 = round(max(1 - f$uniquenesses), 3))
+}))
+cat("\nML: faktör sayısı yeterli mi?\n"); print(ml_test, row.names = FALSE)
+
+ml <- unclass(varimax(unclass(factanal(X, factors = 2, rotation = "none")$loadings))$loadings)
+ml <- ml[, order(-colSums(ml^2))]
+ml <- sweep(ml, 2, sign(colSums(ml)), "*")
+# Uyum katsayısı: 1'e yakınsa iki yöntem aynı faktörü buluyor.
+uyum <- colSums(L * ml) / sqrt(colSums(L^2) * colSums(ml^2))
+cat("Temel eksen - ML uyumu: F1 =", round(uyum[1], 3), ", F2 =", round(uyum[2], 3),
+    "; en büyük yük farkı =", round(max(abs(L - ml)), 2), "\n")
+cat("Aynı faktöre düşen gösterge:", sum(max.col(abs(L)) == max.col(abs(ml))), "/", p, "\n")
+ml_tablo <- data.frame(gosterge = adlar, F1 = round(L[, 1], 2), F1_ml = round(ml[, 1], 2),
+                       F2 = round(L[, 2], 2), F2_ml = round(ml[, 2], 2), row.names = NULL)
+print(ml_tablo, row.names = FALSE)
+write.csv(ml_tablo, "cikti/faktor_ml.csv", row.names = FALSE, fileEncoding = "UTF-8")
+
+# ---------------------------------------------------------------------
+# ADIM 7: İllerin faktör puanları (regresyon yöntemi)
 # ---------------------------------------------------------------------
 puan <- scale(X) %*% solve(R) %*% L
 puanlar <- data.frame(il = analiz$il, buyuksehir = analiz$buyuksehir,

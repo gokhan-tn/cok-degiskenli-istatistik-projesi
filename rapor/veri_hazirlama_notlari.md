@@ -128,4 +128,4 @@ Standartlaştırma bu dosyada yapılmadı; gereken analizde (TBA, kümeleme) ken
 - **Başlık finansal erişim ve konut; GSYH, istihdam ve taşıt neden var?** İllerin ekonomik yapısını temsil ediyorlar ve grupları yorumlamaya yardım ediyorlar. H₀'ı ayrıca yalnız finansal erişim ve konut göstergeleriyle (7 gösterge) de test ediyoruz.
 - **Neden log aldınız?** Log'suz da denedik. H₀ sonucu değişmedi, ama kümeler birkaç uç ilin etkisinde kaldı. Bu yüzden ana analizde log'lu değerleri kullandık.
 - **Neden bütün göstergelere log almadınız?** Log'u alışkanlıkla değil, çarpıklığı azalttığı yerde kullandık. Karar tablosu bunu gösteriyor.
-- **10 değişken 81 il için fazla değil mi?** Değişken başına yaklaşık 8 il düşüyor. Ön denemede KMO 0,86 çıktı, yani veri faktör analizine uygun (KMO 5. görevde kodla yeniden hesaplanacak).
+- **10 değişken 81 il için fazla değil mi?** Değişken başına yaklaşık 8 il düşüyor. KMO 0,86 çıktı, yani veri faktör analizine uygun ([faktör notları](faktor_notlari.md)).

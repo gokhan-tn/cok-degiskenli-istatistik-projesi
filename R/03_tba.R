@@ -2,7 +2,8 @@
 # 03 - TEMEL BİLEŞENLER ANALİZİ (TBA)
 # Sorular: Kaç bileşen tutmak yeterli? Bu bileşenler neyi gösteriyor?
 # Girdi : veri/analiz.csv   (önce R/01_veri_hazirlama.R çalışmış olmalı)
-# Çıktı : cikti/tba_varyans.csv, cikti/tba_yukler.csv, cikti/tba_puanlar.csv
+# Çıktı : cikti/tba_varyans.csv, cikti/tba_katsayilar.csv,
+#         cikti/tba_yukler.csv, cikti/tba_puanlar.csv
 #         cikti/tba_yamac.png, cikti/tba_yukler.png, cikti/tba_biplot.png
 # Ek paket gerekmez.
 # =====================================================================
@@ -34,6 +35,13 @@ ham_tba <- prcomp(X, scale. = FALSE)
 cat("Standartlaştırmadan 1. bileşenin payı: %",
     round(100 * ham_tba$sdev[1]^2 / sum(ham_tba$sdev^2), 2), "\n", sep = "")
 
+# TBA yapmaya değer mi? Bartlett: H0 = göstergeler arasında korelasyon yok.
+# (KMO ile birlikte ayrıntısı R/04_faktor.R içinde)
+ki_kare <- -(n - 1 - (2 * p + 5) / 6) * log(det(cor(X)))
+p_bartlett <- pchisq(ki_kare, p * (p - 1) / 2, lower.tail = FALSE)
+cat("Bartlett: ki-kare =", round(ki_kare, 1), " sd =", p * (p - 1) / 2,
+    if (p_bartlett < 0.001) " p < 0,001" else paste(" p =", round(p_bartlett, 3)), "\n")
+
 # ---------------------------------------------------------------------
 # ADIM 2: TBA (standartlaştırılmış veri = korelasyon matrisi)
 # ---------------------------------------------------------------------
@@ -42,7 +50,7 @@ ozdeger <- tba$sdev^2
 stopifnot(all.equal(sum(ozdeger), p))   # özdeğerler toplamı = değişken sayısı
 
 # ---------------------------------------------------------------------
-# ADIM 3: Kaç bileşen? - özdeğer, birikimli varyans, paralel analiz
+# ADIM 3: Kaç bileşen? - Kaiser, Joliffe, birikimli varyans, paralel analiz
 # ---------------------------------------------------------------------
 # Paralel analiz: Aynı boyutta (81 x 10) tamamen rastgele veri üretip
 # özdeğerlerine bakarız. Gerçek özdeğer, rastgele verininkinden büyükse
@@ -63,8 +71,13 @@ print(varyans, row.names = FALSE)
 write.csv(varyans, "cikti/tba_varyans.csv", row.names = FALSE, fileEncoding = "UTF-8")
 
 cat("Kaiser ölçütü (özdeğer > 1):", sum(ozdeger > 1), "bileşen\n")
+cat("Joliffe ölçütü (>= 0,7)    :", sum(ozdeger >= 0.7), "bileşen\n")
 cat("Paralel analiz             :", sum(cumprod(ozdeger > paralel)), "bileşen\n")
 cat("En az %70 varyans          :", which(cumsum(ozdeger) / p >= 0.70)[1], "bileşen\n")
+
+# Joliffe üçüncü bileşeni de tutuyor. O bileşen ne gösteriyor?
+yuk3 <- tba$rotation[, 3] * tba$sdev[3]
+print(round(sort(yuk3 * sign(yuk3["Satış"]), decreasing = TRUE), 2))
 
 k <- 2                                  # KARAR: iki bileşen (gerekçe notlarda)
 
@@ -98,6 +111,16 @@ ciz_yamac(); invisible(dev.off())
 yon <- c(sign(sum(tba$rotation[, 1])), sign(tba$rotation["Yabancı payı", 2]))
 katsayi <- sweep(tba$rotation[, 1:k], 2, yon, "*")
 puan    <- sweep(tba$x[, 1:k], 2, yon, "*")
+
+# Bileşen denklemleri (Z = standartlaştırılmış gösterge)
+stopifnot(all.equal(unname(scale(X) %*% katsayi), unname(puan)))
+for (b in 1:k) {
+  cat("\nB", b, " = ", paste(sprintf("%+.2f Z(%s)", katsayi[, b], adlar), collapse = " "),
+      "\n", sep = "")
+}
+write.csv(data.frame(gosterge = adlar, B1 = round(katsayi[, 1], 3),
+                     B2 = round(katsayi[, 2], 3), row.names = NULL),
+          "cikti/tba_katsayilar.csv", row.names = FALSE, fileEncoding = "UTF-8")
 
 # Yük = değişken ile bileşen arasındaki korelasyon (-1 ile +1 arası)
 yuk <- sweep(katsayi, 2, tba$sdev[1:k], "*")

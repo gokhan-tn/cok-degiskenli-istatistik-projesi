@@ -39,6 +39,12 @@ uzaklik <- dist(Z, method = "euclidean")
 # Ward her adımda küme içi değişkenliği en az artıran iki kümeyi birleştirir.
 ward <- hclust(uzaklik, method = "ward.D2")
 
+# Neden Ward? Birleştirme (aglomeratif) katsayısı 1'e ne kadar yakınsa
+# kümelenme yapısı o kadar belirgindir; dört yöntemi karşılaştırıyoruz.
+yontemler <- c(tek = "single", ortalama = "average", tam = "complete", ward = "ward")
+cat("Birleştirme katsayıları:\n")
+print(round(sapply(yontemler, function(y) agnes(Z, method = y)$ac), 2))
+
 # ---------------------------------------------------------------------
 # ADIM 3: Kaç küme? - dirsek ve silüet
 # ---------------------------------------------------------------------
@@ -114,6 +120,13 @@ farkli <- names(kume)[kume != kume_ward]
 cat("Aynı kümede:", sum(kume == kume_ward), "/ 81. Farklı", length(farkli), "il:\n")
 for (i in farkli) cat("  ", i, ": k-ortalamalar", kume[i], ", Ward", kume_ward[i], "\n")
 
+# Uç değerlere daha dayanıklı PAM (k-medoids) ile de bakıyoruz
+pam_sonuc <- pam(uzaklik, k)
+kume_pam <- sirala(pam_sonuc$clustering)
+cat("\nPAM ile aynı kümede:", sum(kume == kume_pam), "/ 81. PAM silüeti:",
+    round(pam_sonuc$silinfo$avg.width, 2), "\n")
+print(table(PAM = kume_pam, k_ortalamalar = kume))
+
 # Dendrogram: yapraklar son kümelere göre renklendirilir
 ciz_dendrogram <- function() {
   boya <- function(d) {
@@ -144,9 +157,13 @@ ozgun <- c("sube_100b", "atm_100b", "mevduat_kb", "doviz_100b", "fiyat",
 birim <- c("100 bin kişiye", "100 bin kişiye", "TL/kişi", "100 bin kişiye", "TL/m2",
            "1000 kişiye", "%", "TL/kişi", "%", "1000 kişiye")
 ortanca <- sapply(1:k, function(j) sapply(analiz[ozgun][kume == j, ], median))
-profil <- data.frame(gosterge = adlar, birim = birim, round(ortanca, 2), row.names = NULL)
-names(profil)[3:5] <- c("dusuk", "orta", "yuksek")
-cat("\nKüme ortancaları (özgün birimler):\n"); print(profil, row.names = FALSE)
+ortalama <- sapply(1:k, function(j) colMeans(analiz[ozgun][kume == j, ]))
+profil <- data.frame(gosterge = adlar, birim = birim, round(ortalama, 2),
+                     round(ortanca, 2), row.names = NULL)
+names(profil)[3:8] <- c("ort_dusuk", "ort_orta", "ort_yuksek",
+                        "ortanca_dusuk", "ortanca_orta", "ortanca_yuksek")
+cat("\nKüme ortalamaları ve ortancaları (özgün birimler):\n")
+print(profil[c(1, 3:5)], row.names = FALSE); print(profil[c(1, 6:8)], row.names = FALSE)
 write.csv(profil, "cikti/kume_profil.csv", row.names = FALSE, fileEncoding = "UTF-8")
 
 merkez <- t(sapply(1:k, function(j) colMeans(Z[kume == j, ])))

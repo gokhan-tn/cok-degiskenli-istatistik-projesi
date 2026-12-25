@@ -10,6 +10,8 @@ Tablo ve grafikleri [R/03_tba.R](../R/03_tba.R) üretir.
 
 Evet. Birimler TL, yüzde ve adet; varyanslar çok farklı. Standartlaştırmasaydık birinci bileşen varyansın %99,9'unu açıklar görünürdü, ama yalnız taşıt değişkenini yansıtırdı.
 
+TBA'dan önce Bartlett testine baktık (ki-kare = 628,9; p < 0,001): göstergeler ilişkili, yani TBA yapmaya değer. KMO 0,86; ayrıntısı [faktör notlarında](faktor_notlari.md).
+
 ## Kaç bileşen yeterli?
 
 | Bileşen | Özdeğer | Varyans | Birikimli | Rastgele veri sınırı |
@@ -26,15 +28,17 @@ Evet. Birimler TL, yüzde ve adet; varyanslar çok farklı. Standartlaştırmasa
 | Ölçüt | Önerdiği sayı |
 |---|---|
 | Kaiser (özdeğer > 1) | 2 |
+| Joliffe (özdeğer ≥ 0,7) | 3 |
 | En az %70 varyans | 2 |
 | Paralel analiz | 1 |
 
 **Karar: iki bileşen.** Gerekçe:
 - İki ölçüt iki bileşeni destekliyor ve açıklanan varyans %60,9'dan %72,4'e çıkıyor.
 - İkinci bileşenin anlaşılır bir karşılığı var (aşağıda).
-- Birkaç uç ilin eseri değil: 7 uç il çıkarılınca da yabancı payı (0,65) ve döviz bürosu (0,57) öne çıkıyor.
+- Joliffe'in eklediği üçüncü bileşen (özdeğer 0,79) varyansa %7,9 katıyor. Bir uçta satış (0,65), öbür uçta döviz bürosu (−0,42) ve şube (−0,33) var; ayrı bir boyut olarak yorumlamak zor. Üçüncü bileşenle toplam %80,3 olurdu.
+- İkinci bileşen birkaç uç ilin eseri değil: 7 uç il çıkarılınca da yabancı payı (0,65) ve döviz bürosu (0,57) öne çıkıyor.
 
-**Raporda açıkça yazılmalı:** Paralel analiz tek bileşen öneriyor. Yani asıl güçlü yapı birinci bileşen; ikincisi daha zayıf ve temkinli yorumlanmalı.
+**Raporda açıkça yazılmalı:** Ölçütler 1 ile 3 arasında değişiyor. Paralel analiz tek bileşen öneriyor. Yani asıl güçlü yapı birinci bileşen; ikincisi daha zayıf ve temkinli yorumlanmalı.
 
 ## Bileşenler neyi gösteriyor?
 
@@ -63,6 +67,16 @@ Evet. Birimler TL, yüzde ve adet; varyanslar çok farklı. Standartlaştırmasa
 - **Dikkat:** Van'ın yüksek çıkması yabancıya satıştan değil. İstihdam, şube ve taşıtı düşük olduğu için puanı yükseliyor. Bu bileşen tek başına "yabancı ilgisi" diye okunmamalı.
 
 Satış iki bileşenle yalnız %45 açıklanıyor; satışın kendine özgü bir yanı var.
+
+## Bileşen denklemleri
+
+Z, standartlaştırılmış göstergedir. Katsayılar [cikti/tba_katsayilar.csv](../cikti/tba_katsayilar.csv) dosyasında.
+
+> B1 = 0,33 Şube + 0,38 ATM + 0,37 Mevduat + 0,25 Döviz + 0,33 Fiyat + 0,25 Satış + 0,24 Yabancı + 0,34 GSYH + 0,31 İstihdam + 0,32 Taşıt
+>
+> B2 = −0,28 Şube − 0,12 ATM − 0,04 Mevduat + 0,50 Döviz + 0,10 Fiyat + 0,24 Satış + 0,61 Yabancı − 0,03 GSYH − 0,37 İstihdam − 0,28 Taşıt
+
+Bir ilin puanı, standart değerlerini bu katsayılarla çarpıp toplayarak bulunur. Katsayı ile yük aynı şey değildir: yük = katsayı × √özdeğer.
 
 ## Biplot nasıl okunur?
 

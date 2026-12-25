@@ -42,14 +42,14 @@ Kümeleme araştırma sorusunu, grup karşılaştırması H₀'ı yanıtlar. Ay�
 - Korelasyon matrisi üzerinden `prcomp(scale. = TRUE)`.
 - Bileşen sayısı için özdeğer, yamaç grafiği, birikimli varyans ve paralel analiz birlikte değerlendirilir.
 - **Ön deneme:** Özdeğerler 6,09 / 1,14 / 0,79. İlk bileşen varyansın %61'ini, ilk ikisi %72'sini, ilk üçü %80'ini açıklıyor.
-- **Dikkat:** Kaiser ölçütü iki, paralel analiz tek bileşen diyor. İki bileşen tutulursa gerekçesi açık yazılmalı. Birinci bileşende bütün göstergeler yüksek (genel gelişmişlik); ikincisinde yabancı payı ve döviz bürosu öne çıkıyor.
+- **Dikkat:** Kaiser ölçütü iki, Joliffe (0,7) üç, paralel analiz tek bileşen diyor. İki bileşen tutulursa gerekçesi açık yazılmalı. Birinci bileşende bütün göstergeler yüksek (genel gelişmişlik); ikincisinde yabancı payı ve döviz bürosu öne çıkıyor.
 
 ### 2. Faktör analizi
 **Soru:** Hangi göstergeler ortak faktör oluşturuyor?
 - Önce KMO ve Bartlett, sonra temel eksen faktörleştirme (`psych::fa`, `fm = "pa"`) ve varimax.
 - Bir ve iki faktörlü çözümler karşılaştırılır; yükler ve ortak varyanslar (h²) verilir.
-- **Ön deneme:** KMO 0,86, Bartlett p < 0,001. Birinci faktör ATM, şube, mevduat, istihdam, taşıt ve GSYH'de; ikinci faktör yabancı payı (0,86) ve döviz bürosunda (0,62) yüksek. Konut fiyatı iki faktöre de yükleniyor (0,60 ve 0,52).
-- **Dikkat:** Satışın ortak varyansı düşük (0,35), yani faktörler onu zayıf açıklıyor. Normallik sağlanmadığı için en çok olabilirlik yerine temel eksen seçildi.
+- **Ön deneme:** KMO 0,86, Bartlett p < 0,001. Birinci faktör ATM, şube, mevduat, istihdam, taşıt ve GSYH'de; ikinci faktör yabancı payı (0,86) ve döviz bürosunda (0,62) yüksek. Konut fiyatı iki faktöre de yükleniyor (0,60 ve 0,52). Yük eşiği derste kullanılan 0,40.
+- **Dikkat:** Satışın ortak varyansı düşük (0,35), yani faktörler onu zayıf açıklıyor. Normallik sağlanmadığı için en çok olabilirlik yerine temel eksen seçildi; en çok olabilirlik kontrol olarak çalıştırıldı ve aynı faktörleri verdi.
 
 ### 3. Kümeleme
 **Soru:** Hangi iller birbirine benziyor, kümelerin özelliği ne?
