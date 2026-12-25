@@ -8,7 +8,7 @@
 | 2 | Veri hazırlama | 1 | `R/01_veri_hazirlama.R`, `veri/analiz.csv` | | ☑ |
 | 3 | Betimsel analiz | 2 | `R/02_betimsel.R`, `R/02a_isi_haritasi.R` | | ☑ |
 | 4 | Temel bileşenler analizi | 2 | `R/03_tba.R` | | ☑ |
-| 5 | Faktör analizi | 2 | `R/04_faktor.R` | | ☐ |
+| 5 | Faktör analizi | 2 | `R/04_faktor.R` | | ☑ |
 | 6 | Kümeleme | 2 | `R/05_kumeleme.R` | | ☐ |
 | 7 | Grup karşılaştırması | 2 | `R/06_grup_karsilastirma.R` | | ☐ |
 | 8 | Ayırma analizi | 2 | `R/07_ayirma_analizi.R` | | ☐ |
@@ -48,11 +48,11 @@ Görev 2 bitince 3–8 aynı anda yürüyebilir.
 - [x] İl adlarıyla biplot
 
 ### 5. Faktör analizi
-- [ ] KMO (genel ve değişken bazında) ve Bartlett testi
-- [ ] Bir ve iki faktörlü çözümü karşılaştır
-- [ ] Çıkarma yöntemini (temel eksen) ve döndürmeyi (varimax) yaz
-- [ ] Yük ve ortak varyans tablosu; 1'i aşan ortak varyans olmadığını kontrol et
-- [ ] Faktörleri adlandır, iki faktöre yüklenen konut fiyatını yorumla
+- [x] KMO (genel ve değişken bazında) ve Bartlett testi
+- [x] Bir ve iki faktörlü çözümü karşılaştır
+- [x] Çıkarma yöntemini (temel eksen) ve döndürmeyi (varimax) yaz
+- [x] Yük ve ortak varyans tablosu; 1'i aşan ortak varyans olmadığını kontrol et
+- [x] Faktörleri adlandır, iki faktöre yüklenen konut fiyatını yorumla
 
 ### 6. Kümeleme
 - [ ] Değişkenleri, Öklid uzaklığını ve Ward yöntemini yaz
