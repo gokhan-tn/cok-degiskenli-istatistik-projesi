@@ -1,0 +1,7 @@
+"model","olcum","diger","buyuksehir","genel","dengeli"
+"LDA","Aynı veri (1 - APER)",84.3,70,79,77.2
+"LDA","Çapraz doğrulama",72.5,66.7,70.4,69.6
+"QDA","Aynı veri (1 - APER)",86.3,76.7,82.7,81.5
+"QDA","Çapraz doğrulama",72.5,56.7,66.7,64.6
+"Lojistik","Aynı veri (1 - APER)",74.5,76.7,75.3,75.6
+"Lojistik","Çapraz doğrulama",72.5,63.3,69.1,67.9

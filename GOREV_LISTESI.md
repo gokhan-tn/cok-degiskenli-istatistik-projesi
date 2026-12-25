@@ -11,7 +11,7 @@
 | 5 | Faktör analizi | 2 | `R/04_faktor.R` | | ☑ |
 | 6 | Kümeleme | 2 | `R/05_kumeleme.R` | | ☑ |
 | 7 | Grup karşılaştırması | 2 | `R/06_grup_karsilastirma.R` | | ☑ |
-| 8 | Ayırma analizi | 2 | `R/07_ayirma_analizi.R` | | ☐ |
+| 8 | Ayırma analizi | 2 | `R/07_ayirma_analizi.R` | | ☑ |
 | 9 | Duyarlılık kontrolleri | 4–8 | `R/08_duyarlilik.R` | | ☐ |
 | 10 | Rapor | 3–9 | `rapor/` | | ☐ |
 | 11 | Son kontrol | 10 | Temiz kurulumda çalışan kodlar | | ☐ |
@@ -70,12 +70,12 @@ Görev 2 bitince 3–8 aynı anda yürüyebilir.
 - [x] Holm düzeltmeli tek değişkenli testler ve etki büyüklükleri
 
 ### 8. Ayırma analizi
-- [ ] Sınıfın nasıl belirlendiğini ve büyüklüklerini (30/51) yaz
-- [ ] Nüfusun ve ham sayıların modelde olmadığını kontrol et
-- [ ] Çapraz doğrulamalı karışıklık matrisi
-- [ ] Her sınıfın doğru sınıflandırılma oranı; %63 taban oranıyla karşılaştırma
-- [ ] Yanlış sınıflanan iller ve ayırıcı katsayıların yorumu
-- [ ] QDA ile karşılaştırma
+- [x] Sınıfın nasıl belirlendiğini ve büyüklüklerini (30/51) yaz
+- [x] Nüfusun ve ham sayıların modelde olmadığını kontrol et
+- [x] Çapraz doğrulamalı karışıklık matrisi
+- [x] Her sınıfın doğru sınıflandırılma oranı; %63 taban oranıyla karşılaştırma
+- [x] Yanlış sınıflanan iller ve ayırıcı katsayıların yorumu
+- [x] QDA ile karşılaştırma
 
 ### 9. Duyarlılık kontrolleri
 - [ ] Antalya, Muğla, Yalova ve İstanbul olmadan sonuçlar değişiyor mu?
