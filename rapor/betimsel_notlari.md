@@ -79,4 +79,4 @@ Tablo ve grafikleri [R/02_betimsel.R](../R/02_betimsel.R) üretir. Isı haritala
 
 - Veri normal dağılsaydı 81 ilin yaklaşık 2'si %97,5 sınırını aşardı; bizde 7 il aşıyor. Veri çok değişkenli normal görünmüyor. Bu, H₀ testinde permütasyon yöntemini seçmemizi destekliyor.
 - Yalnız Antalya %99,9 sınırını aşıyor, o da kıl payı.
-- Bu iller veri hatası değil, **silmiyoruz**. Etkilerini 9. görevde onlarsız sonuçlarla kontrol edeceğiz.
+- Bu iller veri hatası değil, **silmiyoruz**. Onlarsız sonuçlar: [duyarlılık notları](duyarlilik_notlari.md).

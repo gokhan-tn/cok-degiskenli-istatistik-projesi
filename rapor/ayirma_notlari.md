@@ -87,7 +87,7 @@ Tabloları ve grafikleri [R/07_ayirma_analizi.R](../R/07_ayirma_analizi.R) üret
 - LDA eşit kovaryans ister; 7. görevde Box M bunu reddetti. Bu yüzden eşit kovaryans istemeyen QDA'yı ve normallik istemeyen lojistik regresyonu da denedik. İkisi de daha iyi sonuç vermedi.
 - Büyükşehir sayısı az (30). Tek bir ilin yer değiştirmesi oranı 3,3 puan oynatır.
 - Statü yasayla ve nüfusla belirlenir. Model bir "neden" göstermez, yalnız benzerliği ölçer.
-- Ayrı kontrollerde (bu koddan değil) sonuç benzer kaldı: 7 uç il çıkarılınca diğer illerin 35/47'si, büyükşehirlerin 16/27'si; yalnız 7 finans ve konut göstergesiyle 38/51 ve 22/30 doğru. 9. görevde kodla yeniden üretilecek.
+- Farklı kurulumlarda sonuç benzer kaldı: 7 uç il çıkarılınca diğer illerin 35/47'si, büyükşehirlerin 16/27'si; yalnız 7 finans ve konut göstergesiyle 38/51 ve 22/30 doğru. Ayrıntı: [duyarlılık notları](duyarlilik_notlari.md).
 
 ## Gelebilecek sorular
 

@@ -22,13 +22,14 @@
 | [rapor/kumeleme_notlari.md](rapor/kumeleme_notlari.md) | Kümeleme: küme sayısı, profiller, silüet ve yorumu |
 | [rapor/grup_karsilastirma_notlari.md](rapor/grup_karsilastirma_notlari.md) | H₀ testi: varsayımlar, permütasyon testi, farkın kaynağı |
 | [rapor/ayirma_notlari.md](rapor/ayirma_notlari.md) | Ayırma analizi: karışıklık matrisi, ayırıcı göstergeler, yanlış sınıflanan iller |
+| [rapor/duyarlilik_notlari.md](rapor/duyarlilik_notlari.md) | Duyarlılık: hangi sonuçlar sağlam, hangileri seçimlere bağlı |
 
-**Durum:** Veri hazırlama, betimsel analiz, temel bileşenler, faktör ve kümeleme analizleri, grup karşılaştırması ve ayırma analizi tamamlandı. Analizler `veri/analiz.csv` dosyasını kullanacak.
+**Durum:** Veri hazırlama, betimsel analiz, temel bileşenler, faktör ve kümeleme analizleri, grup karşılaştırması, ayırma analizi ve duyarlılık kontrolleri tamamlandı. Sırada rapor var. Analizler `veri/analiz.csv` dosyasını kullanacak.
 
 ## Kodları çalıştırma
 
 1. Repoyu indirin ve `proje.Rproj` dosyasını RStudio ile açın.
-2. `R/` klasöründeki dosyaları numara sırasıyla çalıştırın. Şu an hazır olan: [R/01_veri_hazirlama.R](R/01_veri_hazirlama.R), [R/02_betimsel.R](R/02_betimsel.R), [R/02a_isi_haritasi.R](R/02a_isi_haritasi.R), [R/03_tba.R](R/03_tba.R), [R/04_faktor.R](R/04_faktor.R), [R/05_kumeleme.R](R/05_kumeleme.R), [R/06_grup_karsilastirma.R](R/06_grup_karsilastirma.R) ve [R/07_ayirma_analizi.R](R/07_ayirma_analizi.R) (ek paket gerekmez).
+2. `R/` klasöründeki dosyaları numara sırasıyla çalıştırın. Şu an hazır olan: [R/01_veri_hazirlama.R](R/01_veri_hazirlama.R), [R/02_betimsel.R](R/02_betimsel.R), [R/02a_isi_haritasi.R](R/02a_isi_haritasi.R), [R/03_tba.R](R/03_tba.R), [R/04_faktor.R](R/04_faktor.R), [R/05_kumeleme.R](R/05_kumeleme.R), [R/06_grup_karsilastirma.R](R/06_grup_karsilastirma.R), [R/07_ayirma_analizi.R](R/07_ayirma_analizi.R) ve [R/08_duyarlilik.R](R/08_duyarlilik.R) (ek paket gerekmez).
 
 ## Birlikte çalışma
 

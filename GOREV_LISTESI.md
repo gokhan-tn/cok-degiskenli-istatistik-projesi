@@ -12,7 +12,7 @@
 | 6 | Kümeleme | 2 | `R/05_kumeleme.R` | | ☑ |
 | 7 | Grup karşılaştırması | 2 | `R/06_grup_karsilastirma.R` | | ☑ |
 | 8 | Ayırma analizi | 2 | `R/07_ayirma_analizi.R` | | ☑ |
-| 9 | Duyarlılık kontrolleri | 4–8 | `R/08_duyarlilik.R` | | ☐ |
+| 9 | Duyarlılık kontrolleri | 4–8 | `R/08_duyarlilik.R` | | ☑ |
 | 10 | Rapor | 3–9 | `rapor/` | | ☐ |
 | 11 | Son kontrol | 10 | Temiz kurulumda çalışan kodlar | | ☐ |
 
@@ -78,9 +78,9 @@ Görev 2 bitince 3–8 aynı anda yürüyebilir.
 - [x] QDA ile karşılaştırma
 
 ### 9. Duyarlılık kontrolleri
-- [ ] Antalya, Muğla, Yalova ve İstanbul olmadan sonuçlar değişiyor mu?
-- [ ] Ekonomik yapı göstergeleri olmadan (7 gösterge) sonuçlar
-- [ ] Log dönüşümü yapılmadan sonuçlar
+- [x] Antalya, Muğla, Yalova ve İstanbul olmadan sonuçlar değişiyor mu?
+- [x] Ekonomik yapı göstergeleri olmadan (7 gösterge) sonuçlar
+- [x] Log dönüşümü yapılmadan sonuçlar
 
 ### 10. Rapor
 - [ ] Giriş, veri, yöntem, bulgular, tartışma, sınırlılıklar, kaynakça

@@ -66,7 +66,7 @@ Klasik Hotelling T² ve MANOVA iki varsayımı da ister. Bu yüzden ana test ola
 
 - **81 il örneklem değil, ülkenin tamamı.** p değerini "bu fark, büyükşehir etiketi illere rastgele dağıtılsaydı ortaya çıkar mıydı?" sorusunun cevabı olarak yorumlayın.
 - **Neden-sonuç gösterilmez.** "Büyükşehir olmak fiyatı artırıyor" denemez.
-- **Uç iller tek tek sonuçları etkiliyor.** Ayrı bir kontrolde (bu koddan değil) 7 uç il çıkarılınca H₀ yine reddedildi (p = 0,0003 ve 0,0009). Ama Holm'dan sonra hiçbir gösterge tek başına anlamlı kalmadı (yabancı payı 0,069; satış 0,118). Genel fark sağlam, "hangi gösterge" sorusunun cevabı daha zayıf. 9. görevde kodla yeniden üretilecek.
+- **Uç iller tek tek sonuçları etkiliyor.** 7 uç il çıkarılınca H₀ yine reddedildi (10 göstergeyle p = 0,0007). Ama Holm'dan sonra hiçbir gösterge tek başına anlamlı kalmadı (yabancı payı 0,069; satış 0,118). Genel fark sağlam, "hangi gösterge" sorusunun cevabı daha zayıf. Ayrıntı: [duyarlılık notları](duyarlilik_notlari.md).
 
 ## Gelebilecek sorular
 

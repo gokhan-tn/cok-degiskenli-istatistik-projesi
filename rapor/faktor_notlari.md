@@ -67,7 +67,7 @@ Kalın: 0,50 ve üstü. F1 toplam varyansın %42,5'ini, F2 %23,4'ünü açıklı
 ## 5. Sınırlılıklar
 
 - **Faktörler tamamen bağımsız değil.** İlişkiye izin veren promax döndürmesinde faktörler arası korelasyon 0,65. Varimax'ı yorum kolaylığı için kullandık; promax'ta da gruplama büyük ölçüde aynı, yalnız konut fiyatı F1'e kayıyor (0,53'e karşı 0,34).
-- **F2 uç illere duyarlı.** Ayrı bir kontrolde (bu koddan değil) 7 uç il çıkarılınca F1 neredeyse aynı kaldı. F2'de yabancı payı 0,86'dan 0,61'e, döviz bürosu 0,62'den 0,42'ye indi; satış 0,57'ye çıktı. 9. görevde kodla yeniden üretilecek.
+- **F2 uç illere duyarlı.** 7 uç il çıkarılınca F1 neredeyse aynı kaldı. F2'de yabancı payı 0,86'dan 0,61'e, döviz bürosu 0,62'den 0,42'ye indi; satış 0,57'ye çıktı. Ayrıntı: [duyarlılık notları](duyarlilik_notlari.md).
 
 ## Gelebilecek sorular
 

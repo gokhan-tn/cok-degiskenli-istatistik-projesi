@@ -92,14 +92,14 @@ TL olarak İstanbul ortancadan Siirt'e göre 6,6 kat uzak; log'da uzaklıklar 1,
 - Şube, istihdam ve taşıt zaten dengeli; log onları bozuyor.
 - Yabancı payı ve döviz bürosu log'dan sonra da çarpık. Bu yüzden H₀ testinde normallik varsaymayan permütasyon testi kullanılacak.
 
-**Log almasaydık ne olurdu?** Ayrı bir ön denemede karşılaştırdık (bu koddan değil; 9. görevde kodla yeniden üretilecek):
+**Log almasaydık ne olurdu?** Karşılaştırdık (uç il satırı ayrı bir ön denemeden, diğerleri [R/08_duyarlilik.R](../R/08_duyarlilik.R) kodundan):
 
 | | Log'lu | Log'suz |
 |---|---|---|
 | KMO | 0,86 | 0,78 |
 | İlk iki bileşenin açıkladığı varyans | %72 | %69 |
 | Çok değişkenli uç il | 1 (Antalya) | 5 (Antalya, Artvin, İstanbul, Muğla, Yalova) |
-| Üçlü kümeleme (k-ortalamalar) | 15 / 47 / 19 il | 5 / 22 / 54 il |
+| Üçlü kümeleme (k-ortalamalar) | 15 / 47 / 19 il | 22 / 54 / 5 il |
 | Üçlü kümelemede silüet | 0,29 | 0,32 |
 | Doğru sınıflanan büyükşehir | 20/30 | 18/30 |
 | H₀ | reddediliyor | reddediliyor |
@@ -124,7 +124,7 @@ Standartlaştırma bu dosyada yapılmadı; gereken analizde (TBA, kümeleme) ken
 
 ## Gelebilecek sorular
 
-- **Uç illeri neden silmediniz?** Veri hatası değiller; Antalya, Muğla, Yalova ve İstanbul gerçek ve önemli iller. Silmek yerine etkilerini log ile azalttık, 9. görevde onlarsız sonuçlara da bakacağız.
+- **Uç illeri neden silmediniz?** Veri hatası değiller; Antalya, Muğla, Yalova ve İstanbul gerçek ve önemli iller. Silmek yerine etkilerini log ile azalttık, onlarsız sonuçlara da baktık: [duyarlılık notları](duyarlilik_notlari.md).
 - **Başlık finansal erişim ve konut; GSYH, istihdam ve taşıt neden var?** İllerin ekonomik yapısını temsil ediyorlar ve grupları yorumlamaya yardım ediyorlar. H₀'ı ayrıca yalnız finansal erişim ve konut göstergeleriyle (7 gösterge) de test ediyoruz.
 - **Neden log aldınız?** Log'suz da denedik. H₀ sonucu değişmedi, ama kümeler birkaç uç ilin etkisinde kaldı. Bu yüzden ana analizde log'lu değerleri kullandık.
 - **Neden bütün göstergelere log almadınız?** Log'u alışkanlıkla değil, çarpıklığı azalttığı yerde kullandık. Karar tablosu bunu gösteriyor.

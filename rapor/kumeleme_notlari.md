@@ -108,4 +108,4 @@ Yüksek kümenin çoğu büyükşehir, ama Diyarbakır, Mardin, Şanlıurfa ve V
 - **k-ortalamalar rastgele başlar, sonuç değişmez mi?** Kodda 100 farklı başlangıç deneniyor ve `set.seed(123)` sabit. Ayrı bir kontrolde (bu koddan değil) üç algoritma ve üç tohumla hep aynı kümeler çıktı.
 - **Kümeler arası farkı neden test etmediniz?** Kümeleri zaten bu göstergelerle kurduk. Aynı göstergelerle test etmek farkı baştan garanti eder, p değeri anlamsız olur.
 - **Silüet 0,29 düşük değil mi?** Evet, zayıf bir yapı. İller keskin gruplar değil, düşükten yükseğe bir geçiş oluşturuyor. TBA'da tek bileşenin %60,9 açıklaması da bununla uyumlu.
-- **Uç iller sonucu bozdu mu?** 9. görevde uç illeri çıkarıp yeniden deneyeceğiz.
+- **Uç iller sonucu bozdu mu?** Hayır. 7 uç ili çıkarınca kalan 74 ilin 71'i aynı kümede. Ama log yapılmazsa ya da 7 göstergeyle yüksek küme küçülüyor. Ayrıntı: [duyarlılık notları](duyarlilik_notlari.md).
