@@ -10,7 +10,7 @@
 | 4 | Temel bileşenler analizi | 2 | `R/03_tba.R` | | ☑ |
 | 5 | Faktör analizi | 2 | `R/04_faktor.R` | | ☑ |
 | 6 | Kümeleme | 2 | `R/05_kumeleme.R` | | ☑ |
-| 7 | Grup karşılaştırması | 2 | `R/06_grup_karsilastirma.R` | | ☐ |
+| 7 | Grup karşılaştırması | 2 | `R/06_grup_karsilastirma.R` | | ☑ |
 | 8 | Ayırma analizi | 2 | `R/07_ayirma_analizi.R` | | ☐ |
 | 9 | Duyarlılık kontrolleri | 4–8 | `R/08_duyarlilik.R` | | ☐ |
 | 10 | Rapor | 3–9 | `rapor/` | | ☐ |
@@ -62,12 +62,12 @@ Görev 2 bitince 3–8 aynı anda yürüyebilir.
 - [x] Silüet değerini ve negatif silüetli illeri yorumla
 
 ### 7. Grup karşılaştırması
-- [ ] H₀, H₁ ve anlamlılık düzeyini (0,05) yaz
-- [ ] Normallik ve Box M sonuçları
-- [ ] Eşit kovaryans varsaymayan T² ile permütasyon testi (`set.seed`, en az 9.999 tekrar)
-- [ ] Testi 10 göstergeyle ve ödevdeki H₀'a uyan 7 göstergeyle (finansal erişim + konut) ayrı ayrı yap
-- [ ] MANOVA (Pillai izi) sonucunu yanında ver
-- [ ] Holm düzeltmeli tek değişkenli testler ve etki büyüklükleri
+- [x] H₀, H₁ ve anlamlılık düzeyini (0,05) yaz
+- [x] Normallik ve Box M sonuçları
+- [x] Eşit kovaryans varsaymayan T² ile permütasyon testi (`set.seed`, en az 9.999 tekrar)
+- [x] Testi 10 göstergeyle ve ödevdeki H₀'a uyan 7 göstergeyle (finansal erişim + konut) ayrı ayrı yap
+- [x] MANOVA (Pillai izi) sonucunu yanında ver
+- [x] Holm düzeltmeli tek değişkenli testler ve etki büyüklükleri
 
 ### 8. Ayırma analizi
 - [ ] Sınıfın nasıl belirlendiğini ve büyüklüklerini (30/51) yaz
