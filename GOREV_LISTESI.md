@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|
 | 1 | Kaynak ve birim kontrolü | – | Güncel `VERI_SOZLUGU.md` | | ☑ |
 | 2 | Veri hazırlama | 1 | `R/01_veri_hazirlama.R`, `veri/analiz.csv` | | ☑ |
-| 3 | Betimsel analiz | 2 | `R/02_betimsel.R` | | ☐ |
+| 3 | Betimsel analiz | 2 | `R/02_betimsel.R`, `R/02a_isi_haritasi.R` | | ☑ |
 | 4 | Temel bileşenler analizi | 2 | `R/03_tba.R` | | ☐ |
 | 5 | Faktör analizi | 2 | `R/04_faktor.R` | | ☐ |
 | 6 | Kümeleme | 2 | `R/05_kumeleme.R` | | ☐ |
@@ -34,11 +34,11 @@ Görev 2 bitince 3–8 aynı anda yürüyebilir.
 - [x] Özgün ve dönüştürülmüş değerleri `veri/analiz.csv` olarak kaydet
 
 ### 3. Betimsel analiz
-- [ ] Ortalama, medyan, standart sapma, en küçük, en büyük ve çarpıklık tablosu
-- [ ] Dönüşüm öncesi ve sonrası histogramlar
+- [x] Ortalama, medyan, standart sapma, en küçük, en büyük ve çarpıklık tablosu
+- [x] Dönüşüm öncesi ve sonrası histogramlar
 - [x] Korelasyon matrisi ve ısı haritaları (`R/02a_isi_haritasi.R`)
-- [ ] Büyükşehir ve diğer iller için kutu grafikleri
-- [ ] Mahalanobis uzaklığıyla uç iller
+- [x] Büyükşehir ve diğer iller için kutu grafikleri
+- [x] Mahalanobis uzaklığıyla uç iller
 
 ### 4. Temel bileşenler analizi
 - [ ] Standartlaştırmanın yapıldığını ve nedenini yaz

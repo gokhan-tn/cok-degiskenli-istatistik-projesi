@@ -1,0 +1,11 @@
+"gosterge","ortalama","ortanca","std_sapma","en_kucuk","en_kucuk_il","en_buyuk","en_buyuk_il","degisim_katsayisi","carpiklik"
+"Şube (100 bin kişiye)",9.44,9.68,3.23,3.4,"Şanlıurfa",17.91,"Artvin",34.2,0.11
+"ATM (100 bin kişiye)",47.92,46.92,18.21,16.21,"Şırnak",120.96,"Muğla",38,0.87
+"Mevduat (TL/kişi)",99956.67,90788.62,75292.53,20546.37,"Siirt",552163.42,"İstanbul",75.33,3.41
+"Döviz bürosu (100 bin kişiye)",0.61,0.4,0.7,0,"14 il",3.61,"İstanbul",114.82,2.11
+"Konut fiyatı (TL/m2)",26128.9,24397,8493.3,15400,"Hakkari",71061,"Muğla",32.51,2.38
+"Satış (1000 kişiye)",20.91,19.84,7.58,6.09,"Şırnak",59.95,"Yalova",36.26,1.78
+"Yabancı payı (%)",0.38,0.07,1.06,0,"13 il",7.74,"Antalya",277.9,4.87
+"GSYH (TL/kişi)",387261.55,365241.32,122054.34,188144.38,"Şanlıurfa",802669.24,"İstanbul",31.52,1.29
+"İstihdam (%)",47.81,48.68,5.07,32.85,"Hakkari",58.08,"Artvin",10.61,-0.63
+"Taşıt (1000 kişiye)",354.28,368.81,151.34,42.4,"Hakkari",698.68,"Muğla",42.72,-0.23
